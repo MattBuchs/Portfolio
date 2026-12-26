@@ -215,7 +215,9 @@ export async function POST(request) {
 		viewableUntil.setHours(viewableUntil.getHours() + VIEW_EXPIRY_HOURS);
 
 		// Créer la licence dans la base de données
-		const license = await prisma.license.create({
+		let license;
+		try {
+			license = await prisma.license.create({
 			data: {
 				sessionId,
 				email: session.customer_email,
@@ -234,17 +236,38 @@ export async function POST(request) {
 				viewableUntil,
 			},
 		});
+		} catch (createError) {
+			// Deux requêtes simultanées pour le même paiement (page rechargée,
+			// double clic) : l'autre a déjà créé la licence et envoyé l'email.
+			if (createError?.code === "P2002") {
+				const created = await prisma.license.findUnique({ where: { sessionId } });
+				if (created) {
+					return NextResponse.json({
+						success: true,
+						licenseKey: decryptLicenseKey(created.licenseKey),
+						email: created.email,
+						viewsRemaining: Math.max(0, MAX_VIEW_COUNT - created.viewCount),
+					});
+				}
+			}
+			throw createError;
+		}
 
 		// Si un code promo a été utilisé, incrémenter son compteur d'utilisations
+		// (un code supprimé entre-temps ne doit pas empêcher l'envoi de la licence)
 		if (promoCode) {
-			await prisma.promoCode.update({
-				where: { code: promoCode },
-				data: {
-					usedCount: {
-						increment: 1,
+			try {
+				await prisma.promoCode.update({
+					where: { code: promoCode },
+					data: {
+						usedCount: {
+							increment: 1,
+						},
 					},
-				},
-			});
+				});
+			} catch (promoError) {
+				console.error("Compteur du code promo non mis à jour:", promoError);
+			}
 		}
 
 		// ===== ENVOI DE L'EMAIL AVEC FACTURE PDF =====

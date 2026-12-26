@@ -610,7 +610,8 @@ export function LicenseTransferEmail({
 							Transfert de licence
 						</Heading>
 						<Text style={baseStyles.subheading}>
-							Votre licence a été activée sur un nouvel appareil
+							Votre licence peut désormais être utilisée sur ce
+							nouvel appareil.
 						</Text>
 					</Section>
 
@@ -625,8 +626,8 @@ export function LicenseTransferEmail({
 						</Text>
 						<Text style={baseStyles.text}>
 							Votre licence GameMaster OS{" "}
-							<strong>{planNames[plan] || plan}</strong> a été
-							transférée avec succès sur un nouvel appareil.
+							<strong>{planNames[plan] || plan}</strong> peut
+							désormais être utilisée sur ce nouvel appareil.
 						</Text>
 
 						{/* Info Box */}
@@ -660,27 +661,6 @@ export function LicenseTransferEmail({
 										</td>
 									</tr>
 									<tr>
-										<td
-											style={{
-												...baseStyles.infoLabel,
-												paddingBottom: "8px",
-											}}
-										>
-											Nouvel appareil
-										</td>
-										<td
-											style={{
-												...baseStyles.infoValue,
-												textAlign: "right",
-												paddingBottom: "8px",
-												fontFamily: "monospace",
-												fontSize: "12px",
-											}}
-										>
-											{machineId?.substring(0, 16)}...
-										</td>
-									</tr>
-									<tr>
 										<td style={baseStyles.infoLabel}>
 											Transferts restants
 										</td>
@@ -701,7 +681,7 @@ export function LicenseTransferEmail({
 							</table>
 						</Section>
 
-						{remainingUsages <= 1 && (
+						{remainingUsages === 1 && (
 							<Section
 								style={{
 									...baseStyles.box,
@@ -717,9 +697,28 @@ export function LicenseTransferEmail({
 									}}
 								>
 									⚠️ Attention : Il ne vous reste plus
-									qu&apos;un seul transfert. Après cela, vous
-									devrez me contacter pour réinitialiser votre
-									licence.
+									qu&apos;un seul transfert.
+								</Text>
+							</Section>
+						)}
+
+						{remainingUsages <= 0 && (
+							<Section
+								style={{
+									...baseStyles.box,
+									backgroundColor: "rgba(239, 68, 68, 0.1)",
+									borderColor: "rgba(239, 68, 68, 0.3)",
+								}}
+							>
+								<Text
+									style={{
+										...baseStyles.text,
+										color: "#fca5a5",
+										margin: 0,
+									}}
+								>
+									⚠️ Attention : Vous n&apos;avez plus de
+									transferts restants.
 								</Text>
 							</Section>
 						)}
