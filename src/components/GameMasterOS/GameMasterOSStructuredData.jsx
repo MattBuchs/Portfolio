@@ -1,15 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
+import { faq } from "./content";
 
-export default function GameMasterOSStructuredData({ pricing }) {
-	const [structuredData, setStructuredData] = useState(null);
+const DESCRIPTION =
+	"GameMaster OS est le logiciel Windows des game masters d'escape game : chrono, indices et indices programmés, sons, écran joueurs immersif, classement, plusieurs salles en même temps et pilotage depuis un téléphone.";
+const SCREENSHOTS = [
+	"https://matt-buchs.me/img/screenshots/v2/cockpit.webp",
+	"https://matt-buchs.me/img/screenshots/v2/player.webp",
+	"https://matt-buchs.me/img/screenshots/v2/ranking.webp",
+	"https://matt-buchs.me/img/screenshots/v2/multiroom.webp",
+	"https://matt-buchs.me/img/screenshots/v2/phone.webp",
+];
 
-	useEffect(() => {
+export default function GameMasterOSStructuredData({ pricing, latestVersion }) {
+	const structuredData = useMemo(() => {
 		const proPrice =
 			pricing?.find((p) => p.plan === "PRO")?.currentPrice ?? 119;
 		const enterprisePrice =
-			pricing?.find((p) => p.plan === "ENTERPRISE")?.currentPrice ?? 199;
+			pricing?.find((p) => p.plan === "BUSINESS")?.currentPrice ?? 199;
 
 		// SoftwareApplication Schema
 		const softwareSchema = {
@@ -19,30 +28,28 @@ export default function GameMasterOSStructuredData({ pricing }) {
 			name: "GameMaster OS",
 			applicationCategory: "BusinessApplication",
 			operatingSystem: "Windows",
-			description:
-				"GameMaster OS est le logiciel tout-en-un pour gérer votre escape game : indices, chronomètre, sons, vidéos, images et control room. Interface moderne et intuitive pour game masters.",
+			description: DESCRIPTION,
 			url: "https://matt-buchs.me/gamemaster-os",
-			image: "https://matt-buchs.me/img/screenshots/dashboard.png",
-			screenshot: [
-				"https://matt-buchs.me/img/screenshots/dashboard.png",
-				"https://matt-buchs.me/img/screenshots/gestion-timer.png",
-				"https://matt-buchs.me/img/screenshots/ecran-joueur.png",
-			],
+			image: SCREENSHOTS[0],
+			screenshot: SCREENSHOTS,
 			author: {
 				"@type": "Person",
 				name: "Matt Buchs",
 				url: "https://matt-buchs.me",
 			},
 			featureList: [
-				"Chronomètre personnalisable",
-				"Gestion d'indices",
-				"Control Room",
-				"Sons et vidéos",
-				"Double écran",
-				"Thèmes personnalisables",
-				"Support français et anglais",
+				"Chronomètre avec réglage du temps",
+				"Écran joueurs immersif sur second écran",
+				"Compteur d'indices et indices programmés",
+				"Victoire / Défaite et classement des équipes",
+				"Journal de partie exportable",
+				"Reprise après coupure",
+				"Plusieurs salles en même temps (PRO)",
+				"Pilotage depuis un téléphone (PRO)",
+				"Fonctionne hors ligne",
+				"Français et anglais",
 			],
-			softwareVersion: "1.0.0",
+			softwareVersion: latestVersion?.version || "2.1.1",
 			offers: [
 				{
 					"@type": "Offer",
@@ -50,7 +57,7 @@ export default function GameMasterOSStructuredData({ pricing }) {
 					price: "0",
 					priceCurrency: "EUR",
 					description:
-						"1 timer, 1 thème, Double écran, Gestion audio",
+						"1 salle, écran joueurs, indices, classement et journal de partie",
 					availability: "https://schema.org/InStock",
 				},
 				{
@@ -59,7 +66,7 @@ export default function GameMasterOSStructuredData({ pricing }) {
 					price: proPrice.toString(),
 					priceCurrency: "EUR",
 					description:
-						"Timers illimités, Tous les thèmes, Éditeur de thème, Indices pré-configurés, Licence perpétuelle",
+						"Salles illimitées, plusieurs salles en même temps, pilotage depuis un téléphone, tous les thèmes, licence perpétuelle",
 					availability: "https://schema.org/InStock",
 				},
 				{
@@ -72,13 +79,6 @@ export default function GameMasterOSStructuredData({ pricing }) {
 					availability: "https://schema.org/InStock",
 				},
 			],
-			aggregateRating: {
-				"@type": "AggregateRating",
-				ratingValue: "5",
-				bestRating: "5",
-				worstRating: "1",
-				ratingCount: "1",
-			},
 		};
 
 		// Product Schema for rich snippets in search results
@@ -86,9 +86,8 @@ export default function GameMasterOSStructuredData({ pricing }) {
 			"@context": "https://schema.org",
 			"@type": "Product",
 			name: "GameMaster OS - Licence PRO",
-			description:
-				"Logiciel de gestion complet pour escape games avec chronomètre, indices, sons et control room.",
-			image: "https://matt-buchs.me/img/screenshots/dashboard.png",
+			description: DESCRIPTION,
+			image: SCREENSHOTS[0],
 			brand: {
 				"@type": "Brand",
 				name: "Matt Buchs",
@@ -110,40 +109,11 @@ export default function GameMasterOSStructuredData({ pricing }) {
 		const faqSchema = {
 			"@context": "https://schema.org",
 			"@type": "FAQPage",
-			mainEntity: [
-				{
-					"@type": "Question",
-					name: "Qu'est-ce que GameMaster OS ?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: "GameMaster OS est un logiciel de gestion complet pour les escape games. Il permet de gérer le chronomètre, les indices, les sons, les vidéos et dispose d'une control room pour piloter vos parties.",
-					},
-				},
-				{
-					"@type": "Question",
-					name: "GameMaster OS est-il gratuit ?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: "Oui, GameMaster OS propose une version gratuite avec 1 timer, 1 thème, le double écran et la gestion audio. Des licences PRO et Entreprise sont disponibles pour plus de fonctionnalités.",
-					},
-				},
-				{
-					"@type": "Question",
-					name: "Sur quels systèmes GameMaster OS fonctionne-t-il ?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: "GameMaster OS est disponible pour Windows. L'application est optimisée pour une utilisation professionnelle dans les escape games.",
-					},
-				},
-				{
-					"@type": "Question",
-					name: "La licence GameMaster OS est-elle perpétuelle ?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: "Oui, les licences PRO et Entreprise sont des licences perpétuelles. Vous payez une seule fois et pouvez utiliser le logiciel sans limite de durée avec les mises à jour incluses.",
-					},
-				},
-			],
+			mainEntity: faq.map((item) => ({
+				"@type": "Question",
+				name: item.q,
+				acceptedAnswer: { "@type": "Answer", text: item.a },
+			})),
 		};
 
 		// Breadcrumb Schema
@@ -166,13 +136,8 @@ export default function GameMasterOSStructuredData({ pricing }) {
 			],
 		};
 
-		setStructuredData({
-			softwareSchema,
-			productSchema,
-			faqSchema,
-			breadcrumbSchema,
-		});
-	}, [pricing]);
+		return { softwareSchema, productSchema, faqSchema, breadcrumbSchema };
+	}, [pricing, latestVersion]);
 
 	if (!structuredData) return null;
 

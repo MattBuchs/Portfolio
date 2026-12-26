@@ -1,10 +1,10 @@
-export { default as FeatureHighlights } from "./FeatureHighlights";
-export { default as FeaturesSection } from "./FeaturesSection";
+export { default as FaqSection } from "./FaqSection";
 export { default as FinalCTA } from "./FinalCTA";
 export { default as GameMasterOSStructuredData } from "./GameMasterOSStructuredData";
+export { default as GameplaySection } from "./GameplaySection";
 export { default as HeroSection } from "./HeroSection";
 export { default as ImageZoomModal } from "./ImageZoomModal";
 export { default as InstallationSection } from "./InstallationSection";
 export { default as PricingSection } from "./PricingSection";
-export { default as ScreenshotsGallery } from "./ScreenshotsGallery";
-export { default as UseCases } from "./UseCases";
+export { default as ProSection } from "./ProSection";
+export { default as ToolsGrid } from "./ToolsGrid";

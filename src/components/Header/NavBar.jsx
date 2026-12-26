@@ -15,6 +15,36 @@ export default function NavBar({ isProjectPage }) {
 	const [toggle, setToggle] = useState(false);
 	const [disableParallax, setdisableParallax] = useState(false);
 
+	// Sur les pages GameMaster OS, la barre reprend le bleu de l'application.
+	const isGmos = pathname?.startsWith("/gamemaster-os");
+	const accent = isGmos
+		? {
+				ring: "ring-blue-500/30 group-hover:ring-blue-500/60",
+				name: "group-hover:text-blue-100",
+				gradient:
+					"text-gradient-gmos group-hover:drop-shadow-[0_0_8px_rgba(96,165,250,0.5)]",
+				active: "text-blue-300 bg-blue-500/10",
+				mobileActive:
+					"bg-blue-500/15 text-blue-300 font-medium border border-blue-500/30",
+				burger: "#60a5fa",
+				sheet: "bg-[#111114] border-white/10",
+				burgerBtn:
+					"bg-zinc-900/80 hover:bg-zinc-800/80 border-white/10",
+			}
+		: {
+				ring: "ring-amber-500/30 group-hover:ring-amber-500/60",
+				name: "group-hover:text-amber-100",
+				gradient:
+					"text-gradient-warm group-hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]",
+				active: "text-amber-400 bg-amber-500/10",
+				mobileActive:
+					"bg-amber-500/20 text-amber-400 font-medium border border-amber-500/30",
+				burger: "#fbbf24",
+				sheet: "bg-zinc-900 border-zinc-700/50",
+				burgerBtn:
+					"bg-zinc-800/80 hover:bg-zinc-700/80 border-zinc-700/50",
+			};
+
 	useEffect(() => {
 		if (screenWidth <= 768) setdisableParallax(true);
 		else setdisableParallax(false);
@@ -96,13 +126,17 @@ export default function NavBar({ isProjectPage }) {
 						alt="Logo de Matt Buchs"
 						width={48}
 						height={48}
-						className="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-amber-500/30 group-hover:ring-amber-500/60 group-hover:scale-105 transition-all duration-300"
+						className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ${accent.ring} group-hover:scale-105 transition-all duration-300`}
 					/>
 					<span className="ml-3 text-xl sm:text-2xl font-space font-bold tracking-tight transition-all duration-300 group-hover:tracking-wide">
-						<span className="text-white group-hover:text-amber-100 transition-colors duration-300">
+						<span
+							className={`text-white ${accent.name} transition-colors duration-300`}
+						>
 							Matt
 						</span>
-						<span className="text-gradient-warm ml-1 group-hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] transition-all duration-300">
+						<span
+							className={`${accent.gradient} ml-1 transition-all duration-300`}
+						>
 							Buchs
 						</span>
 					</span>
@@ -111,7 +145,7 @@ export default function NavBar({ isProjectPage }) {
 				<nav ref={navRef} className="h-full rounded-bl flex">
 					{disableParallax && (
 						<motion.button
-							className="md:hidden w-12 h-12 flex items-center justify-center bg-zinc-800/80 hover:bg-zinc-700/80 backdrop-blur-sm border border-zinc-700/50 rounded-xl transition-colors cursor-pointer"
+							className={`md:hidden w-12 h-12 flex items-center justify-center ${accent.burgerBtn} backdrop-blur-sm border rounded-xl transition-colors cursor-pointer`}
 							onClick={() => setToggle(!toggle)}
 							whileTap={{ scale: 0.95 }}
 							aria-label="Ouvrir le menu"
@@ -130,7 +164,7 @@ export default function NavBar({ isProjectPage }) {
 									width="18"
 									height="2"
 									rx="1"
-									fill="#fbbf24"
+									fill={accent.burger}
 								/>
 								<rect
 									x="3"
@@ -138,7 +172,7 @@ export default function NavBar({ isProjectPage }) {
 									width="18"
 									height="2"
 									rx="1"
-									fill="#fbbf24"
+									fill={accent.burger}
 								/>
 								<rect
 									x="8"
@@ -146,7 +180,7 @@ export default function NavBar({ isProjectPage }) {
 									width="13"
 									height="2"
 									rx="1"
-									fill="#fbbf24"
+									fill={accent.burger}
 								/>
 							</svg>
 						</motion.button>
@@ -164,7 +198,7 @@ export default function NavBar({ isProjectPage }) {
 									href="/"
 									className={`relative px-4 py-2 rounded-lg transition-all duration-300 ${
 										pathname === "/"
-											? "text-amber-400 bg-amber-500/10"
+											? accent.active
 											: "text-zinc-300 hover:text-white hover:bg-zinc-800/50"
 									}`}
 									role="menuitem"
@@ -178,7 +212,7 @@ export default function NavBar({ isProjectPage }) {
 									href="/projects"
 									className={`relative px-4 py-2 rounded-lg transition-all duration-300 ${
 										pathname.startsWith("/projects")
-											? "text-amber-400 bg-amber-500/10"
+											? accent.active
 											: "text-zinc-300 hover:text-white hover:bg-zinc-800/50"
 									}`}
 									role="menuitem"
@@ -192,7 +226,7 @@ export default function NavBar({ isProjectPage }) {
 									href="/gamemaster-os"
 									className={`relative px-4 py-2 rounded-lg transition-all duration-300 ${
 										pathname.startsWith("/gamemaster-os")
-											? "text-amber-400 bg-amber-500/10"
+											? accent.active
 											: "text-zinc-300 hover:text-white hover:bg-zinc-800/50"
 									}`}
 									role="menuitem"
@@ -206,7 +240,7 @@ export default function NavBar({ isProjectPage }) {
 									href="/contact"
 									className={`relative px-4 py-2 rounded-lg transition-all duration-300 ${
 										pathname === "/contact"
-											? "text-amber-400 bg-amber-500/10"
+											? accent.active
 											: "text-zinc-300 hover:text-white hover:bg-zinc-800/50"
 									}`}
 									role="menuitem"
@@ -235,7 +269,7 @@ export default function NavBar({ isProjectPage }) {
 
 						<motion.div
 							ref={modalRef}
-							className="fixed bottom-0 left-0 right-0 bg-zinc-900 border-t border-zinc-700/50 rounded-t-3xl shadow-2xl shadow-black/50 z-50 overflow-hidden"
+							className={`fixed bottom-0 left-0 right-0 ${accent.sheet} border-t rounded-t-3xl shadow-2xl shadow-black/50 z-50 overflow-hidden`}
 							variants={modalVariants}
 							initial="hidden"
 							animate="visible"
@@ -280,7 +314,7 @@ export default function NavBar({ isProjectPage }) {
 											href="/"
 											className={`block py-3 px-4 text-lg rounded-xl transition-colors ${
 												pathname === "/"
-													? "bg-amber-500/20 text-amber-400 font-medium border border-amber-500/30"
+													? accent.mobileActive
 													: "text-zinc-300 hover:bg-zinc-800"
 											}`}
 											onClick={() => setToggle(false)}
@@ -301,7 +335,7 @@ export default function NavBar({ isProjectPage }) {
 											href="/projects"
 											className={`block py-3 px-4 text-lg rounded-xl transition-colors ${
 												pathname.startsWith("/projects")
-													? "bg-amber-500/20 text-amber-400 font-medium border border-amber-500/30"
+													? accent.mobileActive
 													: "text-zinc-300 hover:bg-zinc-800"
 											}`}
 											onClick={() => setToggle(false)}
@@ -324,7 +358,7 @@ export default function NavBar({ isProjectPage }) {
 												pathname.startsWith(
 													"/gamemaster-os",
 												)
-													? "bg-amber-500/20 text-amber-400 font-medium border border-amber-500/30"
+													? accent.mobileActive
 													: "text-zinc-300 hover:bg-zinc-800"
 											}`}
 											onClick={() => setToggle(false)}
@@ -345,7 +379,7 @@ export default function NavBar({ isProjectPage }) {
 											href="/contact"
 											className={`block py-3 px-4 text-lg rounded-xl transition-colors ${
 												pathname === "/contact"
-													? "bg-amber-500/20 text-amber-400 font-medium border border-amber-500/30"
+													? accent.mobileActive
 													: "text-zinc-300 hover:bg-zinc-800"
 											}`}
 											onClick={() => setToggle(false)}
