@@ -798,3 +798,97 @@ body::-webkit-scrollbar-thumb:hover {
 		flex-direction: column;
 	}
 }
+
+/* ===== GAMEMASTER OS : page produit, reprend le style de l'application ===== */
+.text-gradient-gmos {
+	background: linear-gradient(135deg, #93c5fd, #3b82f6);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* Fond graphite neutre : le bleu de l'application ressort sur les actions et les captures. */
+.gmos-page {
+	--gmos-bg: #09090b;
+	--gmos-surface: #121215;
+	--gmos-border: rgba(255, 255, 255, 0.08);
+	--gmos-accent: #2563eb;
+	--gmos-warm: #fbbf24;
+	background-color: var(--gmos-bg);
+	color: #e4e4e7;
+}
+
+.font-gmos {
+	font-family: var(--font-gmos-display), var(--font-geist-sans), system-ui,
+		sans-serif;
+}
+
+.gmos-card {
+	background: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.045),
+		rgba(255, 255, 255, 0.015)
+	);
+	border: 1px solid var(--gmos-border);
+	border-radius: 1rem;
+}
+
+.gmos-btn-primary,
+.gmos-btn-ghost {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.85rem 1.4rem;
+	border-radius: 0.75rem;
+	font-weight: 600;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.gmos-btn-primary {
+	background: var(--gmos-accent);
+	color: #fff;
+	box-shadow: 0 12px 32px -14px rgba(37, 99, 235, 0.8);
+}
+
+.gmos-btn-primary:hover {
+	background: #1d4ed8;
+	transform: translateY(-1px);
+}
+
+.gmos-btn-ghost {
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	color: #f4f4f5;
+}
+
+.gmos-btn-ghost:hover {
+	border-color: rgba(255, 255, 255, 0.32);
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.gmos-btn-primary:focus-visible,
+.gmos-btn-ghost:focus-visible,
+.gmos-focus:focus-visible {
+	outline: 2px solid #60a5fa;
+	outline-offset: 3px;
+}
+
+.gmos-grid-bg {
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+	background-size: 48px 48px;
+	mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%);
+}
+
+.gmos-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.gmos-faq[open] .gmos-faq-chevron {
+	transform: rotate(180deg);
+}

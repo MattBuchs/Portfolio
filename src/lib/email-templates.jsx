@@ -27,9 +27,26 @@ const colors = {
 	textSecondary: "#a1a1aa",
 	textMuted: "#71717a",
 	border: "rgba(255, 255, 255, 0.08)",
+	buttonText: "#0a0a0b",
 };
 
-const baseStyles = {
+// Palette de l'application GameMaster OS (emails de licence)
+const gmColors = {
+	dark900: "#09090b",
+	dark800: "#121215",
+	dark700: "#18181c",
+	dark600: "#27272d",
+	amber500: "#2563eb",
+	amber400: "#60a5fa",
+	orange500: "#3b82f6",
+	textPrimary: "#fafafa",
+	textSecondary: "#a1a1aa",
+	textMuted: "#71717a",
+	border: "rgba(148, 163, 184, 0.14)",
+	buttonText: "#ffffff",
+};
+
+const createStyles = (colors) => ({
 	body: {
 		backgroundColor: colors.dark900,
 		fontFamily:
@@ -57,6 +74,12 @@ const baseStyles = {
 		height: "60px",
 		borderRadius: "12px",
 		marginBottom: "16px",
+	},
+	gmLogo: {
+		width: "180px",
+		height: "auto",
+		margin: "0 auto 20px auto",
+		display: "block",
 	},
 	content: {
 		padding: "32px",
@@ -103,7 +126,7 @@ const baseStyles = {
 	},
 	button: {
 		backgroundColor: colors.amber500,
-		color: colors.dark900,
+		color: colors.buttonText,
 		padding: "14px 28px",
 		borderRadius: "8px",
 		textDecoration: "none",
@@ -148,7 +171,10 @@ const baseStyles = {
 		fontSize: "14px",
 		fontWeight: "500",
 	},
-};
+});
+
+const baseStyles = createStyles(colors);
+const gmStyles = createStyles(gmColors);
 
 // ====================================
 // EMAIL DE CONFIRMATION DE LICENCE
@@ -183,33 +209,33 @@ export function LicensePurchaseEmail({
 				Votre licence GameMaster OS {planNames[plan] || plan} est prête
 				!
 			</Preview>
-			<Body style={baseStyles.body}>
-				<Container style={baseStyles.container}>
+			<Body style={gmStyles.body}>
+				<Container style={gmStyles.container}>
 					{/* Header */}
-					<Section style={baseStyles.header}>
+					<Section style={gmStyles.header}>
 						<Img
-							src="https://matt-buchs.me/img/Logo-Skroma.jpg"
+							src="https://matt-buchs.me/img/logo_gamemaster-os_white.png"
 							alt="GameMaster OS"
-							style={baseStyles.logo}
+							style={gmStyles.gmLogo}
 						/>
-						<Heading style={baseStyles.heading}>
+						<Heading style={gmStyles.heading}>
 							Merci pour votre achat !
 						</Heading>
-						<Text style={baseStyles.subheading}>
+						<Text style={gmStyles.subheading}>
 							Votre licence GameMaster OS est maintenant active
 						</Text>
 					</Section>
 
 					{/* Content */}
-					<Section style={baseStyles.content}>
-						<Text style={baseStyles.text}>
+					<Section style={gmStyles.content}>
+						<Text style={gmStyles.text}>
 							Bonjour{" "}
-							<span style={baseStyles.highlight}>
+							<span style={gmStyles.highlight}>
 								{customerName}
 							</span>
 							,
 						</Text>
-						<Text style={baseStyles.text}>
+						<Text style={gmStyles.text}>
 							Merci d&apos;avoir choisi GameMaster OS ! Votre
 							paiement a été confirmé et votre licence est
 							maintenant active. Vous trouverez ci-dessous votre
@@ -218,22 +244,22 @@ export function LicensePurchaseEmail({
 						</Text>
 
 						{/* License Key Box */}
-						<Section style={baseStyles.box}>
+						<Section style={gmStyles.box}>
 							<Text
 								style={{
-									...baseStyles.text,
+									...gmStyles.text,
 									textAlign: "center",
 									marginBottom: "12px",
 								}}
 							>
 								Votre clé de licence :
 							</Text>
-							<Text style={baseStyles.licenseKey}>
+							<Text style={gmStyles.licenseKey}>
 								{licenseKey}
 							</Text>
 							<Text
 								style={{
-									...baseStyles.footerText,
+									...gmStyles.footerText,
 									marginTop: "12px",
 								}}
 							>
@@ -243,12 +269,12 @@ export function LicensePurchaseEmail({
 						</Section>
 
 						{/* Order Details */}
-						<Section style={baseStyles.box}>
+						<Section style={gmStyles.box}>
 							<Text
 								style={{
-									...baseStyles.text,
+									...gmStyles.text,
 									fontWeight: "600",
-									color: colors.textPrimary,
+									color: gmColors.textPrimary,
 									marginBottom: "16px",
 								}}
 							>
@@ -263,12 +289,12 @@ export function LicensePurchaseEmail({
 							>
 								<tbody>
 									<tr>
-										<td style={baseStyles.infoLabel}>
+										<td style={gmStyles.infoLabel}>
 											Numéro de facture
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 											}}
 										>
@@ -276,12 +302,12 @@ export function LicensePurchaseEmail({
 										</td>
 									</tr>
 									<tr>
-										<td style={baseStyles.infoLabel}>
+										<td style={gmStyles.infoLabel}>
 											Date
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 											}}
 										>
@@ -289,12 +315,12 @@ export function LicensePurchaseEmail({
 										</td>
 									</tr>
 									<tr>
-										<td style={baseStyles.infoLabel}>
+										<td style={gmStyles.infoLabel}>
 											Plan
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 											}}
 										>
@@ -303,12 +329,12 @@ export function LicensePurchaseEmail({
 										</td>
 									</tr>
 									<tr>
-										<td style={baseStyles.infoLabel}>
+										<td style={gmStyles.infoLabel}>
 											Email
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 											}}
 										>
@@ -317,14 +343,14 @@ export function LicensePurchaseEmail({
 									</tr>
 									{promoCode && (
 										<tr>
-											<td style={baseStyles.infoLabel}>
+											<td style={gmStyles.infoLabel}>
 												Code promo
 											</td>
 											<td
 												style={{
-													...baseStyles.infoValue,
+													...gmStyles.infoValue,
 													textAlign: "right",
-													color: colors.amber400,
+													color: gmColors.amber400,
 												}}
 											>
 												{promoCode} (-
@@ -335,21 +361,21 @@ export function LicensePurchaseEmail({
 									<tr>
 										<td
 											style={{
-												...baseStyles.infoLabel,
+												...gmStyles.infoLabel,
 												paddingTop: "12px",
 												fontWeight: "600",
-												color: colors.textPrimary,
+												color: gmColors.textPrimary,
 											}}
 										>
 											Total payé
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 												paddingTop: "12px",
 												fontSize: "18px",
-												color: colors.amber400,
+												color: gmColors.amber400,
 											}}
 										>
 											{price?.toFixed(2)}€
@@ -359,28 +385,28 @@ export function LicensePurchaseEmail({
 							</table>
 						</Section>
 
-						<Hr style={baseStyles.hr} />
+						<Hr style={gmStyles.hr} />
 
 						{/* CTA */}
 						<Section style={{ textAlign: "center" }}>
-							<Text style={baseStyles.text}>
+							<Text style={gmStyles.text}>
 								Prêt à commencer ? Téléchargez GameMaster OS et
 								activez votre licence :
 							</Text>
 							<Link
 								href="https://matt-buchs.me/gamemaster-os"
-								style={baseStyles.button}
+								style={gmStyles.button}
 							>
 								Télécharger GameMaster OS
 							</Link>
 						</Section>
 
-						<Hr style={baseStyles.hr} />
+						<Hr style={gmStyles.hr} />
 
 						{/* Help */}
 						<Text
 							style={{
-								...baseStyles.footerText,
+								...gmStyles.footerText,
 								textAlign: "left",
 							}}
 						>
@@ -388,14 +414,14 @@ export function LicensePurchaseEmail({
 							Consultez notre{" "}
 							<Link
 								href="https://matt-buchs.me/gamemaster-os#installation"
-								style={baseStyles.link}
+								style={gmStyles.link}
 							>
 								guide d&apos;installation
 							</Link>{" "}
 							ou contactez-moi à l&apos;adresse suivante :{" "}
 							<Link
 								href="mailto:mattbuchs25@gmail.com"
-								style={baseStyles.link}
+								style={gmStyles.link}
 							>
 								mattbuchs25@gmail.com
 							</Link>
@@ -403,14 +429,14 @@ export function LicensePurchaseEmail({
 					</Section>
 
 					{/* Footer */}
-					<Section style={baseStyles.footer}>
-						<Text style={baseStyles.footerText}>
+					<Section style={gmStyles.footer}>
+						<Text style={gmStyles.footerText}>
 							© {new Date().getFullYear()} Matt Buchs - GameMaster
 							OS
 							<br />
 							<Link
 								href="https://matt-buchs.me"
-								style={baseStyles.link}
+								style={gmStyles.link}
 							>
 								matt-buchs.me
 							</Link>
@@ -597,41 +623,41 @@ export function LicenseTransferEmail({
 				Votre licence GameMaster OS a été transférée sur un nouvel
 				appareil
 			</Preview>
-			<Body style={baseStyles.body}>
-				<Container style={baseStyles.container}>
+			<Body style={gmStyles.body}>
+				<Container style={gmStyles.container}>
 					{/* Header */}
-					<Section style={baseStyles.header}>
+					<Section style={gmStyles.header}>
 						<Img
-							src="https://matt-buchs.me/img/Logo-Skroma.jpg"
+							src="https://matt-buchs.me/img/logo_gamemaster-os_white.png"
 							alt="GameMaster OS"
-							style={baseStyles.logo}
+							style={gmStyles.gmLogo}
 						/>
-						<Heading style={baseStyles.heading}>
+						<Heading style={gmStyles.heading}>
 							Transfert de licence
 						</Heading>
-						<Text style={baseStyles.subheading}>
+						<Text style={gmStyles.subheading}>
 							Votre licence peut désormais être utilisée sur ce
 							nouvel appareil.
 						</Text>
 					</Section>
 
 					{/* Content */}
-					<Section style={baseStyles.content}>
-						<Text style={baseStyles.text}>
+					<Section style={gmStyles.content}>
+						<Text style={gmStyles.text}>
 							Bonjour{" "}
-							<span style={baseStyles.highlight}>
+							<span style={gmStyles.highlight}>
 								{customerName || "cher client"}
 							</span>
 							,
 						</Text>
-						<Text style={baseStyles.text}>
+						<Text style={gmStyles.text}>
 							Votre licence GameMaster OS{" "}
 							<strong>{planNames[plan] || plan}</strong> peut
 							désormais être utilisée sur ce nouvel appareil.
 						</Text>
 
 						{/* Info Box */}
-						<Section style={baseStyles.box}>
+						<Section style={gmStyles.box}>
 							<table
 								style={{
 									width: "100%",
@@ -642,7 +668,7 @@ export function LicenseTransferEmail({
 									<tr>
 										<td
 											style={{
-												...baseStyles.infoLabel,
+												...gmStyles.infoLabel,
 												paddingBottom: "8px",
 											}}
 										>
@@ -650,28 +676,28 @@ export function LicenseTransferEmail({
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 												paddingBottom: "8px",
 												fontFamily: "monospace",
-												color: colors.amber400,
+												color: gmColors.amber400,
 											}}
 										>
 											{licenseKey}
 										</td>
 									</tr>
 									<tr>
-										<td style={baseStyles.infoLabel}>
+										<td style={gmStyles.infoLabel}>
 											Transferts restants
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 												color:
 													remainingUsages <= 1
 														? "#ef4444"
-														: colors.amber400,
+														: gmColors.amber400,
 											}}
 										>
 											{remainingUsages}
@@ -684,14 +710,14 @@ export function LicenseTransferEmail({
 						{remainingUsages === 1 && (
 							<Section
 								style={{
-									...baseStyles.box,
+									...gmStyles.box,
 									backgroundColor: "rgba(239, 68, 68, 0.1)",
 									borderColor: "rgba(239, 68, 68, 0.3)",
 								}}
 							>
 								<Text
 									style={{
-										...baseStyles.text,
+										...gmStyles.text,
 										color: "#fca5a5",
 										margin: 0,
 									}}
@@ -705,14 +731,14 @@ export function LicenseTransferEmail({
 						{remainingUsages <= 0 && (
 							<Section
 								style={{
-									...baseStyles.box,
+									...gmStyles.box,
 									backgroundColor: "rgba(239, 68, 68, 0.1)",
 									borderColor: "rgba(239, 68, 68, 0.3)",
 								}}
 							>
 								<Text
 									style={{
-										...baseStyles.text,
+										...gmStyles.text,
 										color: "#fca5a5",
 										margin: 0,
 									}}
@@ -723,14 +749,14 @@ export function LicenseTransferEmail({
 							</Section>
 						)}
 
-						<Hr style={baseStyles.hr} />
+						<Hr style={gmStyles.hr} />
 
-						<Text style={baseStyles.footerText}>
+						<Text style={gmStyles.footerText}>
 							Si vous n&apos;avez pas effectué ce transfert,
 							veuillez me contacter immédiatement à{" "}
 							<Link
 								href="mailto:mattbuchs25@gmail.com"
-								style={baseStyles.link}
+								style={gmStyles.link}
 							>
 								mattbuchs25@gmail.com
 							</Link>
@@ -738,14 +764,14 @@ export function LicenseTransferEmail({
 					</Section>
 
 					{/* Footer */}
-					<Section style={baseStyles.footer}>
-						<Text style={baseStyles.footerText}>
+					<Section style={gmStyles.footer}>
+						<Text style={gmStyles.footerText}>
 							© {new Date().getFullYear()} Matt Buchs - GameMaster
 							OS
 							<br />
 							<Link
 								href="https://matt-buchs.me"
-								style={baseStyles.link}
+								style={gmStyles.link}
 							>
 								matt-buchs.me
 							</Link>
@@ -779,33 +805,33 @@ export function AdminCreatedLicenseEmail({
 				Votre licence GameMaster OS {planNames[plan] || plan} vous a été
 				attribuée
 			</Preview>
-			<Body style={baseStyles.body}>
-				<Container style={baseStyles.container}>
+			<Body style={gmStyles.body}>
+				<Container style={gmStyles.container}>
 					{/* Header */}
-					<Section style={baseStyles.header}>
+					<Section style={gmStyles.header}>
 						<Img
-							src="https://matt-buchs.me/img/Logo-Skroma.jpg"
+							src="https://matt-buchs.me/img/logo_gamemaster-os_white.png"
 							alt="GameMaster OS"
-							style={baseStyles.logo}
+							style={gmStyles.gmLogo}
 						/>
-						<Heading style={baseStyles.heading}>
+						<Heading style={gmStyles.heading}>
 							Votre licence GameMaster OS
 						</Heading>
-						<Text style={baseStyles.subheading}>
+						<Text style={gmStyles.subheading}>
 							Une licence vous a été attribuée
 						</Text>
 					</Section>
 
 					{/* Content */}
-					<Section style={baseStyles.content}>
-						<Text style={baseStyles.text}>
+					<Section style={gmStyles.content}>
+						<Text style={gmStyles.text}>
 							Bonjour{" "}
-							<span style={baseStyles.highlight}>
+							<span style={gmStyles.highlight}>
 								{customerName}
 							</span>
 							,
 						</Text>
-						<Text style={baseStyles.text}>
+						<Text style={gmStyles.text}>
 							Une licence GameMaster OS{" "}
 							<strong>{planNames[plan] || plan}</strong> vous a
 							été attribuée. Vous trouverez ci-dessous votre clé
@@ -813,22 +839,22 @@ export function AdminCreatedLicenseEmail({
 						</Text>
 
 						{/* License Key Box */}
-						<Section style={baseStyles.box}>
+						<Section style={gmStyles.box}>
 							<Text
 								style={{
-									...baseStyles.text,
+									...gmStyles.text,
 									textAlign: "center",
 									marginBottom: "12px",
 								}}
 							>
 								Votre clé de licence :
 							</Text>
-							<Text style={baseStyles.licenseKey}>
+							<Text style={gmStyles.licenseKey}>
 								{licenseKey}
 							</Text>
 							<Text
 								style={{
-									...baseStyles.footerText,
+									...gmStyles.footerText,
 									marginTop: "12px",
 								}}
 							>
@@ -837,7 +863,7 @@ export function AdminCreatedLicenseEmail({
 						</Section>
 
 						{/* Info Box */}
-						<Section style={baseStyles.box}>
+						<Section style={gmStyles.box}>
 							<table
 								style={{
 									width: "100%",
@@ -848,7 +874,7 @@ export function AdminCreatedLicenseEmail({
 									<tr>
 										<td
 											style={{
-												...baseStyles.infoLabel,
+												...gmStyles.infoLabel,
 												paddingBottom: "8px",
 											}}
 										>
@@ -856,7 +882,7 @@ export function AdminCreatedLicenseEmail({
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 												paddingBottom: "8px",
 											}}
@@ -868,7 +894,7 @@ export function AdminCreatedLicenseEmail({
 									<tr>
 										<td
 											style={{
-												...baseStyles.infoLabel,
+												...gmStyles.infoLabel,
 												paddingBottom: "8px",
 											}}
 										>
@@ -876,7 +902,7 @@ export function AdminCreatedLicenseEmail({
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
 												paddingBottom: "8px",
 											}}
@@ -885,14 +911,14 @@ export function AdminCreatedLicenseEmail({
 										</td>
 									</tr>
 									<tr>
-										<td style={baseStyles.infoLabel}>
+										<td style={gmStyles.infoLabel}>
 											Installations autorisées
 										</td>
 										<td
 											style={{
-												...baseStyles.infoValue,
+												...gmStyles.infoValue,
 												textAlign: "right",
-												color: colors.amber400,
+												color: gmColors.amber400,
 											}}
 										>
 											{maxUsages}
@@ -902,29 +928,29 @@ export function AdminCreatedLicenseEmail({
 							</table>
 						</Section>
 
-						<Hr style={baseStyles.hr} />
+						<Hr style={gmStyles.hr} />
 
 						{/* CTA */}
 						<Section style={{ textAlign: "center" }}>
-							<Text style={baseStyles.text}>
+							<Text style={gmStyles.text}>
 								Prêt à commencer ? Téléchargez GameMaster OS :
 							</Text>
 							<Link
 								href="https://matt-buchs.me/gamemaster-os"
-								style={baseStyles.button}
+								style={gmStyles.button}
 							>
 								Télécharger GameMaster OS
 							</Link>
 						</Section>
 
-						<Hr style={baseStyles.hr} />
+						<Hr style={gmStyles.hr} />
 
-						<Text style={baseStyles.footerText}>
+						<Text style={gmStyles.footerText}>
 							Besoin d&apos;aide ? Contactez-moi à l&apos;adresse
 							suivante :{" "}
 							<Link
 								href="mailto:mattbuchs25@gmail.com"
-								style={baseStyles.link}
+								style={gmStyles.link}
 							>
 								mattbuchs25@gmail.com
 							</Link>
@@ -932,14 +958,14 @@ export function AdminCreatedLicenseEmail({
 					</Section>
 
 					{/* Footer */}
-					<Section style={baseStyles.footer}>
-						<Text style={baseStyles.footerText}>
+					<Section style={gmStyles.footer}>
+						<Text style={gmStyles.footerText}>
 							© {new Date().getFullYear()} Matt Buchs - GameMaster
 							OS
 							<br />
 							<Link
 								href="https://matt-buchs.me"
-								style={baseStyles.link}
+								style={gmStyles.link}
 							>
 								matt-buchs.me
 							</Link>

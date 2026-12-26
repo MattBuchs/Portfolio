@@ -2,104 +2,66 @@
 
 import Footer from "@/components/Footer";
 import {
-	FeatureHighlights,
-	FeaturesSection,
+	FaqSection,
 	FinalCTA,
 	GameMasterOSStructuredData,
+	GameplaySection,
 	HeroSection,
 	ImageZoomModal,
 	InstallationSection,
 	PricingSection,
-	ScreenshotsGallery,
-	UseCases,
+	ProSection,
+	ToolsGrid,
 } from "@/components/GameMasterOS";
 import NavBar from "@/components/Header/NavBar";
-import { useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export default function GameMasterOSPage() {
 	const [pricing, setPricing] = useState(null);
 	const [loadingPricing, setLoadingPricing] = useState(true);
-	const [zoomedImage, setZoomedImage] = useState(null);
 	const [latestVersion, setLatestVersion] = useState(null);
-	const [loadingVersion, setLoadingVersion] = useState(true);
-	const heroRef = useRef(null);
-
-	const { scrollYProgress } = useScroll({
-		target: heroRef,
-		offset: ["start start", "end start"],
-	});
-
-	const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-	const heroY = useTransform(scrollYProgress, [0, 1], [0, 100]);
+	const [zoomedImage, setZoomedImage] = useState(null);
 
 	useEffect(() => {
-		const fetchPricing = async () => {
-			try {
-				const res = await fetch("/api/pricing");
-				const data = await res.json();
-				setPricing(data);
-			} catch (error) {
-				console.error("Error fetching pricing:", error);
-			}
-			setLoadingPricing(false);
-		};
+		fetch("/api/pricing")
+			.then((res) => res.json())
+			.then(setPricing)
+			.catch((error) => console.error("Error fetching pricing:", error))
+			.finally(() => setLoadingPricing(false));
 
-		const fetchLatestVersion = async () => {
-			try {
-				const res = await fetch("/api/versions?latest=true");
-				if (res.ok) {
-					const data = await res.json();
-					setLatestVersion(data);
-				}
-			} catch (error) {
-				console.error("Error fetching version:", error);
-			}
-			setLoadingVersion(false);
-		};
-
-		fetchPricing();
-		fetchLatestVersion();
+		fetch("/api/versions?latest=true")
+			.then((res) => (res.ok ? res.json() : null))
+			.then((data) => data && setLatestVersion(data))
+			.catch((error) => console.error("Error fetching version:", error));
 	}, []);
 
-	const handleImageClick = (image) => {
-		setZoomedImage(image);
-	};
-
-	const handleCloseModal = () => {
-		setZoomedImage(null);
-	};
+	const openShot = useCallback((shot) => setZoomedImage(shot), []);
+	const closeShot = useCallback(() => setZoomedImage(null), []);
 
 	return (
 		<>
-			<GameMasterOSStructuredData pricing={pricing} />
+			<GameMasterOSStructuredData
+				pricing={pricing}
+				latestVersion={latestVersion}
+			/>
 			<NavBar />
 
-			<main className="min-h-screen relative">
-				<HeroSection
-					heroRef={heroRef}
-					heroOpacity={heroOpacity}
-					heroY={heroY}
-					latestVersion={latestVersion}
-					loadingVersion={loadingVersion}
-				/>
-				<FeatureHighlights />
-				<FeaturesSection />
-				<ScreenshotsGallery onImageClick={handleImageClick} />
-				<UseCases />
+			<main className="gmos-page relative min-h-screen overflow-x-clip">
+				<HeroSection latestVersion={latestVersion} onOpenShot={openShot} />
+				<GameplaySection onOpenShot={openShot} />
+				<ToolsGrid />
+				<ProSection onOpenShot={openShot} />
 				<PricingSection
 					pricing={pricing}
 					loadingPricing={loadingPricing}
 					latestVersion={latestVersion}
 				/>
 				<InstallationSection />
+				<FaqSection />
 				<FinalCTA latestVersion={latestVersion} />
 			</main>
 
-			<ImageZoomModal
-				zoomedImage={zoomedImage}
-				onClose={handleCloseModal}
-			/>
+			<ImageZoomModal zoomedImage={zoomedImage} onClose={closeShot} />
 
 			<Footer />
 		</>
