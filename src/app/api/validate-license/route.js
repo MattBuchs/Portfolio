@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { decryptLicenseKey } from "@/lib/crypto";
+import { signLicenseToken } from "@/lib/licenseToken";
 
 // Headers CORS pour autoriser l'app Electron
 const corsHeaders = {
@@ -108,6 +109,13 @@ export async function POST(request) {
                 valid: true,
                 plan: updatedLicense.plan,
                 licenseSecret: updatedLicense.licenseSecret,
+                // Licence signée par le serveur, liée à cet ordinateur
+                licenseToken: signLicenseToken({
+                    licenseKey,
+                    email,
+                    plan: updatedLicense.plan,
+                    machineId,
+                }),
             },
             { headers: corsHeaders }
         );
@@ -126,6 +134,8 @@ export async function GET(request) {
         const { searchParams } = new URL(request.url);
         const licenseKey = searchParams.get("key");
         const email = searchParams.get("email");
+        // Facultatif (versions récentes de l’app) : renvoie une licence signée pour cet ordinateur
+        const machineId = searchParams.get("machine");
 
         if (!email) {
             return NextResponse.json(
@@ -184,6 +194,11 @@ export async function GET(request) {
             );
         }
 
+        // Ordinateur enregistré à l’activation : la licence signée lui est (re)donnée
+        const machineAuthorized = machineId
+            ? matchingLicense.machineIds.includes(machineId)
+            : undefined;
+
         return NextResponse.json(
             {
                 valid: true,
@@ -191,6 +206,19 @@ export async function GET(request) {
                 remainingUsages: matchingLicense.remainingUsages,
                 maxUsages: matchingLicense.maxUsages,
                 isActive: matchingLicense.isActive,
+                ...(machineId
+                    ? {
+                          machineAuthorized,
+                          licenseToken: machineAuthorized
+                              ? signLicenseToken({
+                                    licenseKey,
+                                    email,
+                                    plan: matchingLicense.plan,
+                                    machineId,
+                                })
+                              : null,
+                      }
+                    : {}),
             },
             { headers: corsHeaders }
         );
