@@ -1,5 +1,4 @@
-import { decryptLicenseKey } from "@/lib/crypto";
-import { prisma } from "@/lib/prisma";
+import { findActiveLicense } from "@/lib/licenseLookup";
 import { NextResponse } from "next/server";
 
 // Headers CORS pour autoriser l'app Electron
@@ -37,45 +36,10 @@ export async function POST(request) {
             );
         }
 
-        // Rechercher et déchiffrer
-        const isLicense = await prisma.license.findMany({
-            where: {
-                isActive: true,
-                email,
-            },
-        });
-
-        if (!isLicense || isLicense.length === 0) {
-            return NextResponse.json(
-                { error: "Aucune licence trouvée pour cet email" },
-                { status: 404, headers: corsHeaders }
-            );
-        }
-
-        let matchingLicense = null;
-        if (isLicense.length > 1) {
-            for (const license of isLicense) {
-                try {
-                    const decryptedKey = decryptLicenseKey(license.licenseKey);
-
-                    if (decryptedKey === licenseKey) {
-                        matchingLicense = license;
-                        break;
-                    }
-                } catch {
-                    continue;
-                }
-            }
-        } else {
-            const decryptedKey = decryptLicenseKey(isLicense[0].licenseKey);
-            if (decryptedKey === licenseKey) {
-                matchingLicense = isLicense[0];
-            }
-        }
-
+        const { license: matchingLicense, reason } = await findActiveLicense(email, licenseKey);
         if (!matchingLicense) {
             return NextResponse.json(
-                { error: "Clé de licence invalide pour cet email" },
+                { error: reason === "email" ? "Aucune licence trouvée pour cet email" : "Clé de licence invalide pour cet email" },
                 { status: 404, headers: corsHeaders }
             );
         }
@@ -84,11 +48,11 @@ export async function POST(request) {
         if (!matchingLicense.machineIds.includes(machineId)) {
             return NextResponse.json(
                 { valid: false, error: "Machine non autorisée" },
-                { status: 403 }
+                { status: 403, headers: corsHeaders }
             );
         }
 
-        return NextResponse.json({ valid: true });
+        return NextResponse.json({ valid: true }, { headers: corsHeaders });
     } catch (error) {
         console.error("License validation error:", error);
         return NextResponse.json(

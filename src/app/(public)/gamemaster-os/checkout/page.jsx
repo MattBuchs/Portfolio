@@ -199,7 +199,7 @@ function CheckoutForm() {
 			if (data.url) {
 				window.location.href = data.url;
 			} else {
-				setError("Une erreur est survenue. Veuillez réessayer.");
+				setError(data.error || "Une erreur est survenue. Veuillez réessayer.");
 				setLoading(false);
 			}
 		} catch {

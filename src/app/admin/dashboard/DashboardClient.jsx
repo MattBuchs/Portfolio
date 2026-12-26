@@ -698,53 +698,39 @@ export default function DashboardClient() {
 														</td>
 														<td className="px-6 py-4">
 															<div className="flex items-center justify-end gap-2">
-																<button
-																	onClick={() =>
-																		handleViewKey(
-																			license.id,
-																		)
-																	}
-																	className="p-2 hover:bg-amber-500/10 rounded-lg transition-colors cursor-pointer"
-																	title="Voir la clé"
-																>
-																	{revealedKeys[
-																		license
-																			.id
-																	] ? (
-																		<div className="flex items-center gap-2">
-																			<code className="text-xs font-mono text-white">
-																				{
-																					revealedKeys[
-																						license
-																							.id
-																					]
-																				}
-																			</code>
-																			<button
-																				onClick={(
-																					e,
-																				) => {
-																					e.stopPropagation();
-																					copyToClipboard(
-																						revealedKeys[
-																							license
-																								.id
-																						],
-																						"copyArray",
-																					);
-																				}}
-																			>
-																				{copySuccess.copyArray ? (
-																					<CheckCircle className="w-4 h-4 text-green-400" />
-																				) : (
-																					<Copy className="w-4 h-4 text-amber-400 cursor-pointer" />
-																				)}
-																			</button>
-																		</div>
-																	) : (
+																{revealedKeys[license.id] ? (
+																	<div className="flex items-center gap-2 p-2">
+																		<code className="text-xs font-mono text-white">
+																			{revealedKeys[license.id]}
+																		</code>
+																		<button
+																			type="button"
+																			onClick={() =>
+																				copyToClipboard(
+																					revealedKeys[license.id],
+																					`key-${license.id}`,
+																				)
+																			}
+																			className="cursor-pointer"
+																			title="Copier la clé"
+																		>
+																			{copySuccess[`key-${license.id}`] ? (
+																				<CheckCircle className="w-4 h-4 text-green-400" />
+																			) : (
+																				<Copy className="w-4 h-4 text-amber-400" />
+																			)}
+																		</button>
+																	</div>
+																) : (
+																	<button
+																		type="button"
+																		onClick={() => handleViewKey(license.id)}
+																		className="p-2 hover:bg-amber-500/10 rounded-lg transition-colors cursor-pointer"
+																		title="Voir la clé"
+																	>
 																		<Eye className="w-4 h-4 text-zinc-400" />
-																	)}
-																</button>
+																	</button>
+																)}
 																<button
 																	onClick={() =>
 																		handleDelete(

@@ -95,6 +95,17 @@ export async function POST(request) {
             }
         }
 
+        // Stripe refuse les paiements par carte sous 0,50 € (ex. code promo à 100 %) :
+        // message clair plutôt qu'une erreur générique
+        if (finalAmount < 50) {
+            return NextResponse.json(
+                {
+                    error: "Montant trop faible pour un paiement par carte (minimum 0,50 €). Contactez-nous pour obtenir votre licence.",
+                },
+                { status: 400 }
+            );
+        }
+
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ["card"],
             line_items: [
@@ -119,8 +130,8 @@ export async function POST(request) {
             cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/gamemaster-os/checkout?plan=${plan}`,
             customer_email: email,
             metadata: {
-                plan,
-                name,
+                plan: plan || "pro",
+                name: name || "",
                 company: company || "",
                 promoCode: validPromoCode || "",
                 originalPrice: originalPrice.toString(),

@@ -1,4 +1,4 @@
-import { decryptLicenseKey } from "@/lib/crypto";
+import { findActiveLicense } from "@/lib/licenseLookup";
 import { LicenseTransferEmail } from "@/lib/email-templates";
 import { prisma } from "@/lib/prisma";
 import { FROM_EMAIL, getRecipientEmail, resend } from "@/lib/resend";
@@ -45,45 +45,11 @@ export async function PATCH(request) {
 			);
 		}
 
-		const isLicense = await prisma.license.findMany({
-			where: {
-				isActive: true,
-				email,
-			},
-		});
-
-		if (!isLicense || isLicense.length === 0) {
-			return NextResponse.json(
-				{ error: "Aucune licence trouvée pour cet email" },
-				{ status: 404, headers: corsHeaders },
-			);
-		}
-
-		let matchingLicense = null;
-		if (isLicense.length > 1) {
-			for (const license of isLicense) {
-				try {
-					const decryptedKey = decryptLicenseKey(license.licenseKey);
-
-					if (decryptedKey === licenseKey) {
-						matchingLicense = license;
-						break;
-					}
-				} catch {
-					continue;
-				}
-			}
-		} else {
-			const decryptedKey = decryptLicenseKey(isLicense[0].licenseKey);
-			if (decryptedKey === licenseKey) {
-				matchingLicense = isLicense[0];
-			}
-		}
-
+		const { license: matchingLicense, reason } = await findActiveLicense(email, licenseKey);
 		if (!matchingLicense) {
 			return NextResponse.json(
-				{ error: "Clé de licence invalide pour cet email" },
-				{ status: 404, headers: corsHeaders },
+				{ error: reason === "email" ? "Aucune licence trouvée pour cet email" : "Clé de licence invalide pour cet email" },
+				{ status: 404, headers: corsHeaders }
 			);
 		}
 
@@ -114,7 +80,13 @@ export async function PATCH(request) {
 				id: matchingLicense.id,
 			},
 			data: {
-				remainingUsages: matchingLicense.remainingUsages + 1,
+				// Ce PC a pu être enregistré plusieurs fois (ancien bug de réactivation) :
+				// chaque inscription libérée rend une installation, sans dépasser le maximum
+				remainingUsages: Math.min(
+					matchingLicense.maxUsages,
+					matchingLicense.remainingUsages +
+						(matchingLicense.machineIds.length - updatedMachineIds.length),
+				),
 				machineIds: updatedMachineIds,
 			},
 		});

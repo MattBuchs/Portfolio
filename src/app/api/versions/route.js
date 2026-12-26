@@ -19,8 +19,10 @@ export async function GET(req) {
                 );
             }
 
+            // Compteur de téléchargements : réservé à l'admin
+            const { downloadCount, ...publicVersion } = latestVersion;
             return NextResponse.json({
-                ...latestVersion,
+                ...publicVersion,
                 fileSize: latestVersion.fileSize.toString(),
             });
         }
