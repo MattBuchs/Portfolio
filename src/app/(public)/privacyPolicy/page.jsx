@@ -68,7 +68,7 @@ export default function PrivacyPolicy() {
 							Politique de Confidentialité
 						</h1>
 						<p className="text-lg text-zinc-400">
-							Dernière mise à jour : 17 avril 2026
+							Dernière mise à jour : 27 décembre 2026
 						</p>
 					</motion.div>
 
@@ -174,7 +174,22 @@ export default function PrivacyPolicy() {
 										Identifiant machine (pour
 										l&apos;activation de la licence)
 									</li>
+									<li>
+										Date et version des conditions de vente
+										acceptées
+									</li>
 								</ul>
+								<p>
+									<strong className="text-white">
+										Application GameMaster OS :
+									</strong>{" "}
+									vos salles, réglages, classements et fichiers
+									restent sur votre ordinateur. Quand Internet est
+									disponible, l&apos;application contacte ce site
+									(licence et mises à jour), GitHub (mises à jour),
+									Google et Cloudflare (test de connexion). Ces
+									services reçoivent votre adresse IP.
+								</p>
 							</div>
 						</section>
 
@@ -213,12 +228,18 @@ export default function PrivacyPolicy() {
 							<h2 className="text-2xl font-bold mb-4 text-white">
 								5. Base légale du traitement
 							</h2>
-							<p className="text-zinc-300 leading-relaxed">
-								Le traitement de vos données personnelles repose
-								sur votre consentement explicite lors de
-								l&apos;envoi du formulaire de contact,
-								conformément à l&apos;article 6(1)(a) du RGPD.
-							</p>
+							<div className="text-zinc-300 space-y-4">
+								<p>
+									Formulaire de contact : votre consentement
+									(article 6(1)(a) du RGPD).
+								</p>
+								<p>
+									Achat, activation et support de GameMaster OS :
+									l&apos;exécution du contrat (article 6(1)(b)).
+									Factures et comptabilité : une obligation légale
+									(article 6(1)(c)).
+								</p>
+							</div>
 						</section>
 
 						<section>
@@ -232,6 +253,11 @@ export default function PrivacyPolicy() {
 								compter de notre dernier contact, sauf
 								obligation légale de conservation plus longue ou
 								si vous exercez votre droit de suppression.
+							</p>
+							<p className="text-zinc-300 leading-relaxed mt-4">
+								Les données de licence sont conservées tant que la
+								licence est utilisable, et les factures pendant 10
+								ans, comme l&apos;exige la loi.
 							</p>
 						</section>
 

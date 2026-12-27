@@ -1,12 +1,30 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { TERMS_VERSION } from "@/lib/gamemasterLegal";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export async function POST(request) {
     try {
-        const { plan, email, name, company, promoCode } = await request.json();
+        const { plan, email, name, company, promoCode, acceptedTerms } =
+            await request.json();
+
+        // Vente réservée aux professionnels, après acceptation des CGV
+        if (!String(company || "").trim()) {
+            return NextResponse.json(
+                { error: "Indiquez le nom de votre société ou établissement." },
+                { status: 400 }
+            );
+        }
+        if (acceptedTerms !== true) {
+            return NextResponse.json(
+                {
+                    error: "Veuillez accepter les conditions générales de vente et le contrat de licence.",
+                },
+                { status: 400 }
+            );
+        }
 
         // Récupérer les prix depuis la base de données
         const planUpper = plan === "enterprise" ? "BUSINESS" : "PRO";
@@ -135,6 +153,9 @@ export async function POST(request) {
                 company: company || "",
                 promoCode: validPromoCode || "",
                 originalPrice: originalPrice.toString(),
+                // Preuve de l'acceptation des CGV et du contrat de licence
+                termsVersion: TERMS_VERSION,
+                termsAcceptedAt: new Date().toISOString(),
             },
         });
 

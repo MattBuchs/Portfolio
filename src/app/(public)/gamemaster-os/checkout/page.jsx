@@ -76,6 +76,7 @@ function CheckoutForm() {
 		company: "",
 		promoCode: "",
 	});
+	const [acceptedTerms, setAcceptedTerms] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState("");
 	const [promoValidation, setPromoValidation] = useState({
@@ -170,8 +171,14 @@ function CheckoutForm() {
 		setError("");
 		setLoading(true);
 
-		if (!formData.email || !formData.name) {
+		if (!formData.email || !formData.name || !formData.company.trim()) {
 			setError("Veuillez remplir tous les champs obligatoires");
+			setLoading(false);
+			return;
+		}
+
+		if (!acceptedTerms) {
+			setError("Veuillez accepter les conditions générales de vente et le contrat de licence");
 			setLoading(false);
 			return;
 		}
@@ -186,6 +193,7 @@ function CheckoutForm() {
 					name: formData.name,
 					company: formData.company,
 					promoCode: promoValidation.isValid ? formData.promoCode : null,
+					acceptedTerms,
 				}),
 			});
 			const data = await response.json();
@@ -295,10 +303,11 @@ function CheckoutForm() {
 									</Field>
 
 									<div className="grid gap-6 sm:grid-cols-2">
-										<Field id="company" label="Société">
+										<Field id="company" label="Société ou établissement" required>
 											<input
 												type="text"
 												id="company"
+												required
 												autoComplete="organization"
 												value={formData.company}
 												onChange={(e) =>
@@ -346,6 +355,36 @@ function CheckoutForm() {
 											)}
 										</Field>
 									</div>
+
+									<label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-zinc-300">
+										<input
+											type="checkbox"
+											required
+											checked={acceptedTerms}
+											onChange={(e) => setAcceptedTerms(e.target.checked)}
+											className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-blue-600"
+										/>
+										<span>
+											J&apos;achète pour les besoins de mon activité
+											professionnelle ou associative, et j&apos;accepte les{" "}
+											<Link
+												href="/gamemaster-os/cgv"
+												target="_blank"
+												className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+											>
+												conditions générales de vente
+											</Link>{" "}
+											et le{" "}
+											<Link
+												href="/gamemaster-os/licence"
+												target="_blank"
+												className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+											>
+												contrat de licence
+											</Link>
+											.
+										</span>
+									</label>
 
 									<button
 										type="submit"

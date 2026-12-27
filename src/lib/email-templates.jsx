@@ -426,6 +426,29 @@ export function LicensePurchaseEmail({
 								mattbuchs25@gmail.com
 							</Link>
 						</Text>
+						<Text
+							style={{
+								...gmStyles.footerText,
+								textAlign: "left",
+								marginTop: "12px",
+							}}
+						>
+							Votre achat est soumis aux{" "}
+							<Link
+								href="https://matt-buchs.me/gamemaster-os/cgv"
+								style={gmStyles.link}
+							>
+								conditions générales de vente
+							</Link>{" "}
+							et au{" "}
+							<Link
+								href="https://matt-buchs.me/gamemaster-os/licence"
+								style={gmStyles.link}
+							>
+								contrat de licence
+							</Link>{" "}
+							acceptés lors de la commande.
+						</Text>
 					</Section>
 
 					{/* Footer */}
