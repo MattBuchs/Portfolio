@@ -28,6 +28,9 @@ export default function Footer() {
 		{ label: "Mentions légales", href: "/legalNotice" },
 		{ label: "Confidentialité", href: "/privacyPolicy" },
 		{ label: "CGU", href: "/termsOfService" },
+		{ label: "CGV GameMaster OS", href: "/gamemaster-os/cgv" },
+		{ label: "Licence GameMaster OS", href: "/gamemaster-os/licence" },
+		{ label: "Mon abonnement GameMaster OS", href: "/gamemaster-os/abonnement" },
 	];
 
 	return (

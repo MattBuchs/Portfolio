@@ -7,6 +7,9 @@ import crypto from "crypto";
  * mais pas en fabriquer. Le jeton est lié à la clé, à l'email, à l'offre et à
  * l'ordinateur (machineId) : copier license.json sur un autre PC ne suffit pas.
  *
+ * Abonnement : le jeton (v2) porte la date de fin payée (exp) et le délai de
+ * grâce en jours (g). L'application les vérifie sans Internet.
+ *
  * Format : base64url(JSON du contenu) + "." + base64url(signature)
  */
 
@@ -25,10 +28,10 @@ function getPrivateKey() {
 }
 
 /**
- * @param {{ licenseKey: string, email: string, plan: string, machineId: string }} data
+ * @param {{ licenseKey: string, email: string, plan: string, machineId: string, expiresAt?: Date|null, graceDays?: number }} data
  * @returns {string|null} jeton signé, ou null si la clé de signature n'est pas configurée
  */
-export function signLicenseToken({ licenseKey, email, plan, machineId }) {
+export function signLicenseToken({ licenseKey, email, plan, machineId, expiresAt, graceDays = 0 }) {
 	const key = getPrivateKey();
 	if (!key) {
 		console.error("LICENSE_SIGNING_PRIVATE_KEY n'est pas définie : licence non signée");
@@ -36,12 +39,13 @@ export function signLicenseToken({ licenseKey, email, plan, machineId }) {
 	}
 	const payload = Buffer.from(
 		JSON.stringify({
-			v: 1,
+			v: expiresAt ? 2 : 1,
 			k: licenseKey,
 			e: email,
 			p: String(plan || "PRO").toUpperCase(),
 			m: machineId,
 			iat: new Date().toISOString(),
+			...(expiresAt ? { exp: expiresAt.toISOString(), g: graceDays } : {}),
 		}),
 	).toString("base64url");
 	const signature = crypto.sign(null, Buffer.from(payload), key).toString("base64url");

@@ -1,11 +1,11 @@
 "use client";
 
 import { Building2, Check, Clock, Crown, Download } from "lucide-react";
+import { formatEuros, priceOf } from "@/lib/gamemasterPlans";
 import Link from "next/link";
+import { useState } from "react";
 import { businessFeatures, proFeatures } from "./content";
 import { Reveal, SectionHeader, useDownloadTracker } from "./ui";
-
-const DEFAULT_PRICES = { PRO: 119, BUSINESS: 199 };
 
 const plans = [
 	{
@@ -31,7 +31,7 @@ const plans = [
 		featured: true,
 		lead: "Tout le gratuit, plus :",
 		features: proFeatures,
-		cta: "Acheter la version PRO",
+		cta: "Choisir PRO",
 		href: "/gamemaster-os/checkout?plan=pro",
 	},
 	{
@@ -41,30 +41,15 @@ const plans = [
 		tagline: "Pour 3 postes Game Master",
 		lead: "Tout le PRO, plus :",
 		features: businessFeatures,
-		cta: "Acheter la version Entreprise",
+		cta: "Choisir Entreprise",
 		href: "/gamemaster-os/checkout?plan=enterprise",
 	},
 ];
 
-/** Prix affiché d'une offre, en tenant compte des promotions (même logique qu'avant). */
-function priceInfo(pricing, id) {
-	const plan = pricing?.find((p) => p.plan === id);
-	if (!plan) return { price: DEFAULT_PRICES[id], onSale: false };
-	const now = new Date();
-	const expired = plan.saleEndDate && now > new Date(plan.saleEndDate);
-	return {
-		price: expired && plan.isOnSale ? plan.basePrice : plan.currentPrice,
-		basePrice: plan.basePrice,
-		onSale: plan.isOnSale && !expired && plan.currentPrice < plan.basePrice,
-		saleEnd: plan.saleEndDate
-			? new Date(plan.saleEndDate).toLocaleDateString("fr-FR", {
-					day: "numeric",
-					month: "long",
-					year: "numeric",
-				})
-			: null,
-	};
-}
+const BILLINGS = [
+	{ id: "yearly", label: "Abonnement annuel" },
+	{ id: "once", label: "Achat définitif" },
+];
 
 export default function PricingSection({
 	pricing,
@@ -72,8 +57,10 @@ export default function PricingSection({
 	latestVersion,
 }) {
 	const trackDownload = useDownloadTracker(latestVersion);
+	const [billing, setBilling] = useState("yearly");
+	const yearly = billing === "yearly";
 	const anySale = ["PRO", "BUSINESS"].some(
-		(id) => priceInfo(pricing, id).onSale,
+		(id) => priceOf(pricing, id, billing).onSale,
 	);
 
 	return (
@@ -85,15 +72,44 @@ export default function PricingSection({
 				<SectionHeader
 					eyebrow="Offres et tarifs"
 					title="Commencez gratuitement"
-					intro="Paiement unique, licence perpétuelle, pas d'abonnement."
+					intro="Abonnez-vous à l'année ou payez une seule fois. Les fonctions sont les mêmes."
 				/>
+
+				<div
+					role="group"
+					aria-label="Mode de paiement"
+					className="mx-auto mb-12 flex w-fit rounded-xl border border-white/10 bg-black/30 p-1"
+				>
+					{BILLINGS.map(({ id, label }) => (
+						<button
+							key={id}
+							type="button"
+							aria-pressed={billing === id}
+							onClick={() => setBilling(id)}
+							className={`gmos-focus cursor-pointer rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors sm:px-6 ${
+								billing === id
+									? "bg-blue-600 text-white"
+									: "text-zinc-400 hover:text-white"
+							}`}
+						>
+							{label}
+						</button>
+					))}
+				</div>
 
 				<div className="grid gap-6 md:grid-cols-3">
 					{plans.map((plan, index) => {
 						const info =
 							plan.id === "FREE"
 								? null
-								: priceInfo(pricing, plan.id);
+								: priceOf(pricing, plan.id, billing);
+						const saleEnd =
+							info?.saleEndDate &&
+							new Date(info.saleEndDate).toLocaleDateString("fr-FR", {
+								day: "numeric",
+								month: "long",
+								year: "numeric",
+							});
 						return (
 							<Reveal key={plan.id} delay={index * 0.08}>
 								<div
@@ -104,8 +120,8 @@ export default function PricingSection({
 									}`}
 								>
 									{plan.featured && (
-										<span className="absolute -top-3.5 left-1/2 -tranzinc-x-1/2 rounded-full bg-blue-600 px-3.5 py-1 text-xs font-bold tracking-wider whitespace-nowrap text-white uppercase">
-											Le plus populaire
+										<span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-3.5 py-1 text-xs font-bold tracking-wider whitespace-nowrap text-white uppercase">
+											Recommandé
 										</span>
 									)}
 
@@ -137,7 +153,7 @@ export default function PricingSection({
 										>
 											{info?.onSale && info.basePrice && (
 												<span className="line-through">
-													{info.basePrice} €
+													{formatEuros(info.basePrice)}
 												</span>
 											)}
 										</div>
@@ -146,13 +162,22 @@ export default function PricingSection({
 												? "0 €"
 												: loadingPricing
 													? "…"
-													: `${info.price} €`}
+													: formatEuros(info.price)}
 										</span>
 										<span className="ml-2 text-zinc-500">
 											{plan.id === "FREE"
 												? "à vie"
-												: "TTC, une fois"}
+												: yearly
+													? "TTC / an"
+													: "TTC, une fois"}
 										</span>
+										{info && (
+											<p className="mt-2 text-sm text-zinc-500">
+												{yearly
+													? "Renouvelé chaque année, résiliable en ligne"
+													: "Sans abonnement ni date de fin"}
+											</p>
+										)}
 									</div>
 
 									{info?.onSale && (
@@ -162,8 +187,7 @@ export default function PricingSection({
 												aria-hidden="true"
 											/>
 											Offre limitée
-											{info.saleEnd &&
-												` jusqu'au ${info.saleEnd}`}
+											{saleEnd && ` jusqu'au ${saleEnd}`}
 										</div>
 									)}
 
@@ -213,7 +237,7 @@ export default function PricingSection({
 										</a>
 									) : (
 										<a
-											href={plan.href}
+											href={`${plan.href}&billing=${billing}`}
 											className={`${plan.featured ? "gmos-btn-primary" : "gmos-btn-ghost"} w-full`}
 										>
 											{plan.cta}

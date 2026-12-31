@@ -53,6 +53,24 @@ export default function sitemap() {
 			changeFrequency: "yearly",
 			priority: 0.3,
 		},
+		{
+			url: `${baseUrl}/gamemaster-os/cgv`,
+			lastModified: new Date(),
+			changeFrequency: "yearly",
+			priority: 0.3,
+		},
+		{
+			url: `${baseUrl}/gamemaster-os/licence`,
+			lastModified: new Date(),
+			changeFrequency: "yearly",
+			priority: 0.3,
+		},
+		{
+			url: `${baseUrl}/gamemaster-os/abonnement`,
+			lastModified: new Date(),
+			changeFrequency: "yearly",
+			priority: 0.3,
+		},
 	];
 
 	// Pages dynamiques des projets

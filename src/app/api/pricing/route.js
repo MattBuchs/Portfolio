@@ -1,3 +1,4 @@
+import { DEFAULT_PRICING } from "@/lib/gamemasterPlans";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -9,22 +10,7 @@ export async function GET() {
 
         // Si aucun prix n'existe, retourner les prix par défaut
         if (pricing.length === 0) {
-            return NextResponse.json([
-                {
-                    plan: "PRO",
-                    basePrice: 119,
-                    currentPrice: 199,
-                    isOnSale: false,
-                    saleEndDate: null,
-                },
-                {
-                    plan: "BUSINESS",
-                    basePrice: 199,
-                    currentPrice: 199,
-                    isOnSale: false,
-                    saleEndDate: null,
-                },
-            ]);
+            return NextResponse.json(DEFAULT_PRICING);
         }
 
         // Vérifier et nettoyer les promotions expirées
@@ -51,21 +37,6 @@ export async function GET() {
     } catch (error) {
         console.error("Error fetching pricing:", error);
         // Retourner les prix par défaut en cas d'erreur
-        return NextResponse.json([
-            {
-                plan: "PRO",
-                basePrice: 119,
-                currentPrice: 119,
-                isOnSale: false,
-                saleEndDate: null,
-            },
-            {
-                plan: "BUSINESS",
-                basePrice: 199,
-                currentPrice: 199,
-                isOnSale: false,
-                saleEndDate: null,
-            },
-        ]);
+        return NextResponse.json(DEFAULT_PRICING);
     }
 }

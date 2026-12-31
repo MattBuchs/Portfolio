@@ -18,6 +18,7 @@ export default function PricingManager() {
 	const [editingPlan, setEditingPlan] = useState(null);
 	const [editForm, setEditForm] = useState({
 		currentPrice: "",
+		yearlyPrice: "",
 		isOnSale: false,
 		saleEndDate: "",
 	});
@@ -44,6 +45,7 @@ export default function PricingManager() {
 		setEditingPlan(plan.plan);
 		setEditForm({
 			currentPrice: plan.currentPrice.toString(),
+			yearlyPrice: (plan.yearlyPrice ?? "").toString(),
 			isOnSale: plan.isOnSale,
 			saleEndDate: plan.saleEndDate
 				? new Date(plan.saleEndDate).toISOString().split("T")[0]
@@ -63,6 +65,7 @@ export default function PricingManager() {
 				body: JSON.stringify({
 					plan: plan,
 					currentPrice: parseFloat(editForm.currentPrice),
+					yearlyPrice: parseFloat(editForm.yearlyPrice),
 					isOnSale: editForm.isOnSale,
 					saleEndDate: editForm.saleEndDate || null,
 				}),
@@ -217,7 +220,7 @@ export default function PricingManager() {
 									<div className="space-y-4">
 										<div>
 											<label className="block text-sm font-semibold text-zinc-300 mb-2">
-												Prix actuel (€)
+												Prix de l&apos;achat définitif (€)
 											</label>
 											<input
 												type="number"
@@ -232,6 +235,28 @@ export default function PricingManager() {
 												}
 												className="w-full px-4 py-3 bg-zinc-900/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
 											/>
+										</div>
+
+										<div>
+											<label className="block text-sm font-semibold text-zinc-300 mb-2">
+												Prix de l&apos;abonnement annuel (€)
+											</label>
+											<input
+												type="number"
+												step="0.01"
+												min="1"
+												value={editForm.yearlyPrice}
+												onChange={(e) =>
+													setEditForm({
+														...editForm,
+														yearlyPrice: e.target.value,
+													})
+												}
+												className="w-full px-4 py-3 bg-zinc-900/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
+											/>
+											<p className="text-xs text-zinc-500 mt-1">
+												Pour les nouveaux abonnés seulement.
+											</p>
 										</div>
 
 										<div>
@@ -307,7 +332,7 @@ export default function PricingManager() {
 										<div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl">
 											<div className="flex justify-between items-baseline mb-2">
 												<span className="text-sm text-zinc-400">
-													Prix actuel
+													Achat définitif
 												</span>
 												<div className="text-right">
 													<span className="text-3xl font-bold text-amber-400">
@@ -321,6 +346,15 @@ export default function PricingManager() {
 													)}
 												</div>
 											</div>
+										</div>
+
+										<div className="flex justify-between px-4 text-sm">
+											<span className="text-zinc-400">
+												Abonnement annuel
+											</span>
+											<span className="font-semibold text-white">
+												{plan.yearlyPrice}€
+											</span>
 										</div>
 
 										{plan.saleEndDate && (
@@ -393,8 +427,9 @@ export default function PricingManager() {
 								temporaire
 							</li>
 							<li>
-								Les codes promo s'appliquent en plus des
-								réductions de prix
+								Les codes promo s&apos;appliquent en plus des
+								réductions, et à la première année d&apos;un
+								abonnement
 							</li>
 						</ul>
 					</div>

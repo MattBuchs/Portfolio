@@ -68,7 +68,7 @@ export default function LegalNotice() {
 							Mentions Légales
 						</h1>
 						<p className="text-lg text-zinc-400">
-							Dernière mise à jour : 17 avril 2026
+							Dernière mise à jour : 27 décembre 2026
 						</p>
 					</motion.div>
 
@@ -93,13 +93,13 @@ export default function LegalNotice() {
 									<strong className="text-white">
 										Statut :
 									</strong>{" "}
-									Auto-entrepreneur
+									Entrepreneur individuel (EI), micro-entrepreneur
 								</p>
 								<p>
 									<strong className="text-white">
 										Adresse :
 									</strong>{" "}
-									25300 Arçon, France
+									4 rue de Soutet, 25300 Arçon, France
 								</p>
 								<p>
 									<strong className="text-white">
