@@ -7,6 +7,7 @@ import {
 } from "@/components/GameMasterOS/content";
 import { Eyebrow, ProBadge } from "@/components/GameMasterOS/ui";
 import NavBar from "@/components/Header/NavBar";
+import { billingFromParam, planFromParam, priceOf } from "@/lib/gamemasterPlans";
 import { motion, useReducedMotion } from "framer-motion";
 import {
 	ArrowLeft,
@@ -26,7 +27,6 @@ const plans = {
 		name: "Version PRO",
 		icon: Crown,
 		tagline: "Pour un poste Game Master",
-		price: 119,
 		lead: "Tout le gratuit, plus :",
 		features: proFeatures,
 	},
@@ -34,7 +34,6 @@ const plans = {
 		name: "Version Entreprise",
 		icon: Building2,
 		tagline: "Pour 3 postes Game Master",
-		price: 199,
 		lead: "Tout le PRO, plus :",
 		features: businessFeatures,
 	},
@@ -68,6 +67,8 @@ function Field({ id, label, required, hint, children }) {
 function CheckoutForm() {
 	const searchParams = useSearchParams();
 	const plan = searchParams.get("plan") === "enterprise" ? "enterprise" : "pro";
+	const billing = billingFromParam(searchParams.get("billing"));
+	const yearly = billing === "yearly";
 	const reduce = useReducedMotion();
 
 	const [formData, setFormData] = useState({
@@ -86,34 +87,21 @@ function CheckoutForm() {
 		discountType: null,
 		discountValue: 0,
 	});
-	const [dynamicPricing, setDynamicPricing] = useState(null);
+	const [pricing, setPricing] = useState(null);
 
 	useEffect(() => {
 		fetch("/api/pricing")
 			.then((res) => res.json())
-			.then(setDynamicPricing)
+			.then(setPricing)
 			.catch((err) => console.error("Error fetching pricing:", err));
 	}, []);
 
-	const planPricing = Array.isArray(dynamicPricing)
-		? dynamicPricing.find(
-				(p) => p.plan === (plan === "enterprise" ? "BUSINESS" : "PRO"),
-			)
-		: null;
-	const saleExpired =
-		planPricing?.saleEndDate && new Date() > new Date(planPricing.saleEndDate);
-	const onSale =
-		planPricing?.isOnSale &&
-		!saleExpired &&
-		planPricing.currentPrice < planPricing.basePrice;
-
-	const getPlanPrice = () => {
-		if (!planPricing) return plans[plan].price;
-		if (saleExpired && planPricing.isOnSale) return planPricing.basePrice;
-		return planPricing.currentPrice;
-	};
-
-	const selectedPlan = { ...plans[plan], price: getPlanPrice() };
+	const { price, basePrice, onSale } = priceOf(
+		pricing,
+		planFromParam(plan),
+		billing,
+	);
+	const selectedPlan = plans[plan];
 	const PlanIcon = selectedPlan.icon;
 
 	const validatePromoCode = async (code) => {
@@ -156,11 +144,11 @@ function CheckoutForm() {
 	};
 
 	const calculateFinalPrice = () => {
-		if (!promoValidation.isValid) return selectedPlan.price;
+		if (!promoValidation.isValid) return price;
 		if (promoValidation.discountType === "PERCENTAGE") {
-			return selectedPlan.price * (1 - promoValidation.discountValue / 100);
+			return price * (1 - promoValidation.discountValue / 100);
 		}
-		return Math.max(selectedPlan.price - promoValidation.discountValue, 0);
+		return Math.max(price - promoValidation.discountValue, 0);
 	};
 
 	const finalPrice = calculateFinalPrice();
@@ -189,6 +177,7 @@ function CheckoutForm() {
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({
 					plan,
+					billing,
 					email: formData.email,
 					name: formData.name,
 					company: formData.company,
@@ -199,7 +188,7 @@ function CheckoutForm() {
 			const data = await response.json();
 
 			if (data.url) {
-				window.location.href = data.url;
+				window.location.assign(data.url);
 			} else {
 				setError(data.error || "Une erreur est survenue. Veuillez réessayer.");
 				setLoading(false);
@@ -244,7 +233,7 @@ function CheckoutForm() {
 					<motion.div {...appear(0)} className="mt-8 mb-10">
 						<Eyebrow className="mb-3">Paiement sécurisé</Eyebrow>
 						<h1 className="font-gmos text-4xl font-bold text-white md:text-5xl">
-							Finaliser l&apos;achat
+							{yearly ? "Finaliser l'abonnement" : "Finaliser l'achat"}
 						</h1>
 					</motion.div>
 
@@ -303,7 +292,12 @@ function CheckoutForm() {
 									</Field>
 
 									<div className="grid gap-6 sm:grid-cols-2">
-										<Field id="company" label="Société ou établissement" required>
+										<Field
+											id="company"
+											label="Société ou établissement"
+											required
+											hint="Indépendant ? Indiquez votre nom commercial ou votre nom."
+										>
 											<input
 												type="text"
 												id="company"
@@ -399,7 +393,8 @@ function CheckoutForm() {
 										) : (
 											<>
 												<Lock className="h-5 w-5" aria-hidden="true" />
-												Payer {euros(finalPrice)} TTC
+												{yearly ? "S'abonner et payer" : "Payer"}{" "}
+												{euros(finalPrice)} TTC
 											</>
 										)}
 									</button>
@@ -448,7 +443,7 @@ function CheckoutForm() {
 											<div className="flex items-baseline justify-between text-zinc-400">
 												<span>Prix</span>
 												<span className="line-through">
-													{euros(selectedPlan.price)}
+													{euros(price)}
 												</span>
 											</div>
 											<div className="flex items-baseline justify-between font-semibold text-emerald-400">
@@ -467,7 +462,7 @@ function CheckoutForm() {
 										<span>
 											{onSale && !promoValidation.isValid && (
 												<span className="mr-2 text-lg text-zinc-500 line-through">
-													{euros(planPricing.basePrice)}
+													{euros(basePrice)}
 												</span>
 											)}
 											<span className="font-gmos text-4xl font-bold text-white tabular-nums">
@@ -476,11 +471,30 @@ function CheckoutForm() {
 											<span className="ml-1.5 text-zinc-400">TTC</span>
 										</span>
 									</div>
-									<p className="text-sm text-zinc-500">
-										Paiement unique · Licence perpétuelle · Pas
-										d&apos;abonnement
+									<p className="text-sm text-zinc-400">
+										{yearly ? (
+											<>
+												Pour 1 an, puis {euros(price)} par an. Renouvelé
+												automatiquement, résiliable en ligne à tout moment.
+												{promoValidation.isValid &&
+													" Le code promo s'applique à la première année."}
+											</>
+										) : (
+											"Paiement unique, sans abonnement ni date de fin."
+										)}
 									</p>
 								</div>
+
+								<Link
+									href={`/gamemaster-os/checkout?plan=${plan}&billing=${yearly ? "once" : "yearly"}`}
+									replace
+									scroll={false}
+									className="mt-4 inline-block text-sm font-semibold text-blue-400 hover:text-blue-300"
+								>
+									{yearly
+										? `Payer une seule fois : ${euros(priceOf(pricing, planFromParam(plan), "once").price)}`
+										: `S'abonner à l'année : ${euros(priceOf(pricing, planFromParam(plan), "yearly").price)}`}
+								</Link>
 
 								<div className="py-6">
 									<p className="mb-3 text-sm font-semibold text-zinc-300">

@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { findActiveLicense } from "@/lib/licenseLookup";
-import { signLicenseToken } from "@/lib/licenseToken";
+import {
+    findActiveLicense,
+    isLicenseExpired,
+    registerMachine,
+    signTokenFor,
+} from "@/lib/licenseLookup";
 
 // Headers CORS pour autoriser l'app Electron
 const corsHeaders = {
@@ -34,35 +37,21 @@ export async function POST(request) {
         const { license, reason } = await findActiveLicense(email, licenseKey);
         if (!license) return json({ error: NOT_FOUND[reason] }, 404);
 
-        let updatedLicense = license;
+        // Abonnement terminé : rien à activer tant qu'il n'est pas renouvelé
+        if (isLicenseExpired(license)) {
+            return json({ error: "Cet abonnement est terminé", code: "expired" }, 402);
+        }
 
-        // Réactivation sur un ordinateur déjà enregistré (réinstallation,
-        // licence effacée…) : aucune installation supplémentaire n'est consommée
-        if (!license.machineIds.includes(machineId)) {
-            // Décrément atomique : deux activations simultanées ne peuvent pas
-            // dépasser le nombre d'installations prévu
-            const { count } = await prisma.license.updateMany({
-                where: { id: license.id, remainingUsages: { gt: 0 } },
-                data: {
-                    remainingUsages: { decrement: 1 },
-                    machineIds: { push: machineId },
+        const updatedLicense = await registerMachine(license, machineId);
+        if (!updatedLicense) {
+            return json(
+                {
+                    error: "Nombre maximum d'installations atteint",
+                    maxUsages: license.maxUsages,
+                    remainingUsages: 0,
                 },
-            });
-
-            if (count === 0) {
-                return json(
-                    {
-                        error: "Nombre maximum d'installations atteint",
-                        maxUsages: license.maxUsages,
-                        remainingUsages: 0,
-                    },
-                    403
-                );
-            }
-
-            updatedLicense = await prisma.license.findUnique({
-                where: { id: license.id },
-            });
+                403
+            );
         }
 
         return json({
@@ -73,12 +62,7 @@ export async function POST(request) {
             maxUsages: updatedLicense.maxUsages,
             licenseSecret: updatedLicense.licenseSecret,
             // Licence signée par le serveur, liée à cet ordinateur
-            licenseToken: signLicenseToken({
-                licenseKey,
-                email,
-                plan: updatedLicense.plan,
-                machineId,
-            }),
+            licenseToken: signTokenFor(updatedLicense, { licenseKey, email, machineId }),
         });
     } catch (error) {
         console.error("License validation error:", error);
@@ -116,12 +100,7 @@ export async function GET(request) {
                 ? {
                       machineAuthorized,
                       licenseToken: machineAuthorized
-                          ? signLicenseToken({
-                                licenseKey,
-                                email,
-                                plan: license.plan,
-                                machineId,
-                            })
+                          ? signTokenFor(license, { licenseKey, email, machineId })
                           : null,
                   }
                 : {}),

@@ -190,6 +190,7 @@ export function LicensePurchaseEmail({
 	promoCode,
 	invoiceNumber,
 	purchaseDate,
+	paidUntil,
 }) {
 	const formattedDate = new Date(purchaseDate).toLocaleDateString("fr-FR", {
 		day: "numeric",
@@ -199,7 +200,7 @@ export function LicensePurchaseEmail({
 
 	const planNames = {
 		PRO: "Pro",
-		BUSINESS: "Business",
+		BUSINESS: "Entreprise",
 	};
 
 	return (
@@ -387,6 +388,25 @@ export function LicensePurchaseEmail({
 
 						<Hr style={gmStyles.hr} />
 
+						{paidUntil && (
+							<Text style={gmStyles.text}>
+								Votre abonnement est payé jusqu&apos;au{" "}
+								<span style={gmStyles.highlight}>
+									{formatLongDate(paidUntil)}
+								</span>
+								, puis se renouvelle chaque année au même tarif, sans le
+								code promo éventuel. Vous pouvez le résilier à tout moment depuis{" "}
+								<Link
+									href="https://matt-buchs.me/gamemaster-os/abonnement"
+									style={gmStyles.link}
+								>
+									votre espace licence
+								</Link>
+								. Connectez ce PC à Internet une fois par an pour prolonger
+								la licence.
+							</Text>
+						)}
+
 						{/* CTA */}
 						<Section style={{ textAlign: "center" }}>
 							<Text style={gmStyles.text}>
@@ -468,6 +488,141 @@ export function LicensePurchaseEmail({
 				</Container>
 			</Body>
 		</Html>
+	);
+}
+
+// ====================================
+// EMAILS D'ABONNEMENT
+// ====================================
+const formatLongDate = (value) =>
+	new Date(value).toLocaleDateString("fr-FR", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+		timeZone: "Europe/Paris",
+	});
+const formatAmount = (value) => `${value.toFixed(2).replace(".", ",")} €`;
+
+function SubscriptionEmail({ preview, title, customerName, children, cta }) {
+	return (
+		<Html lang="fr">
+			<Head />
+			<Preview>{preview}</Preview>
+			<Body style={gmStyles.body}>
+				<Container style={gmStyles.container}>
+					<Section style={gmStyles.header}>
+						<Img
+							src="https://matt-buchs.me/img/logo_gamemaster-os_white.png"
+							alt="GameMaster OS"
+							style={gmStyles.gmLogo}
+						/>
+						<Heading style={gmStyles.heading}>{title}</Heading>
+					</Section>
+					<Section style={gmStyles.content}>
+						<Text style={gmStyles.text}>Bonjour {customerName},</Text>
+						{children}
+						<Section style={{ textAlign: "center", margin: "28px 0" }}>
+							<Link
+								href="https://matt-buchs.me/gamemaster-os/abonnement"
+								style={gmStyles.button}
+							>
+								{cta}
+							</Link>
+						</Section>
+						<Text style={{ ...gmStyles.footerText, textAlign: "left" }}>
+							Votre email d&apos;achat et votre clé de licence vous seront
+							demandés. Une question ? Écrivez-moi à{" "}
+							<Link
+								href="mailto:mattbuchs25@gmail.com"
+								style={gmStyles.link}
+							>
+								mattbuchs25@gmail.com
+							</Link>
+							.
+						</Text>
+					</Section>
+					<Section style={gmStyles.footer}>
+						<Text style={gmStyles.footerText}>
+							© {new Date().getFullYear()} Matt Buchs - GameMaster OS
+						</Text>
+					</Section>
+				</Container>
+			</Body>
+		</Html>
+	);
+}
+
+export function LicenseRenewalEmail({
+	customerName,
+	amount,
+	invoiceNumber,
+	paidUntil,
+}) {
+	return (
+		<SubscriptionEmail
+			preview="Votre abonnement est prolongé d'un an."
+			title="Abonnement renouvelé"
+			customerName={customerName}
+			cta="Gérer mon abonnement"
+		>
+			<Text style={gmStyles.text}>
+				Votre paiement de {formatAmount(amount)} est confirmé. Votre
+				abonnement est prolongé jusqu&apos;au{" "}
+				<span style={gmStyles.highlight}>{formatLongDate(paidUntil)}</span>.
+				La facture {invoiceNumber} est jointe à cet email.
+			</Text>
+			<Text style={gmStyles.text}>
+				Pour prolonger la licence, ouvrez GameMaster OS une fois avec
+				Internet : elle se met à jour toute seule. Si le PC n&apos;est
+				jamais connecté, téléchargez un nouveau fichier de licence depuis
+				votre espace licence.
+			</Text>
+		</SubscriptionEmail>
+	);
+}
+
+export function LicenseRenewalNoticeEmail({ customerName, amount, renewsAt }) {
+	return (
+		<SubscriptionEmail
+			preview={`Renouvellement prévu le ${formatLongDate(renewsAt)}.`}
+			title="Votre abonnement sera bientôt renouvelé"
+			customerName={customerName}
+			cta="Gérer ou résilier mon abonnement"
+		>
+			<Text style={gmStyles.text}>
+				Votre abonnement annuel GameMaster OS sera renouvelé
+				automatiquement le{" "}
+				<span style={gmStyles.highlight}>{formatLongDate(renewsAt)}</span>,
+				pour un an, au prix de {formatAmount(amount)}.
+			</Text>
+			<Text style={gmStyles.text}>
+				Vous n&apos;avez rien à faire pour continuer. Si vous ne souhaitez
+				pas le renouveler, résiliez-le avant cette date : vous garderez les
+				fonctions payantes jusqu&apos;à la fin de l&apos;année déjà payée.
+			</Text>
+		</SubscriptionEmail>
+	);
+}
+
+export function LicensePaymentFailedEmail({ customerName, amount }) {
+	return (
+		<SubscriptionEmail
+			preview="Mettez à jour votre carte pour garder votre abonnement."
+			title="Le paiement a échoué"
+			customerName={customerName}
+			cta="Mettre à jour ma carte"
+		>
+			<Text style={gmStyles.text}>
+				Le paiement de {formatAmount(amount)} pour renouveler votre
+				abonnement GameMaster OS n&apos;a pas abouti. La carte a peut-être
+				expiré.
+			</Text>
+			<Text style={gmStyles.text}>
+				Vos fonctions payantes restent disponibles pendant 30 jours après
+				l&apos;échéance. Mettez votre carte à jour d&apos;ici là : un nouvel
+				essai sera fait automatiquement.
+			</Text>
+		</SubscriptionEmail>
 	);
 }
 

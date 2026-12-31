@@ -8,8 +8,8 @@
  *
  * Dans `body`, une chaîne est un paragraphe, un tableau est une liste.
  */
-export const TERMS_VERSION = "2026-12-27";
-const UPDATED_FR = "27 décembre 2026";
+export const TERMS_VERSION = "2026-12-31";
+const UPDATED_FR = "31 décembre 2026";
 
 export const salesTerms = {
 	title: "Conditions générales de vente",
@@ -19,7 +19,7 @@ export const salesTerms = {
 		{
 			title: "1. Vendeur",
 			body: [
-				"GameMaster OS est édité et vendu par Matt Buchs, entrepreneur individuel (EI), 25300 Arçon, France, SIRET 939 480 224 00012 (le « Vendeur »).",
+				"GameMaster OS est édité et vendu par Matt Buchs, entrepreneur individuel (EI), 4 rue de Soutet, 25300 Arçon, France, SIRET 939 480 224 00012 (le « Vendeur »).",
 				"Contact : mattbuchs25@gmail.com, 06 64 93 52 94.",
 			],
 		},
@@ -34,26 +34,26 @@ export const salesTerms = {
 		{
 			title: "3. Offres",
 			body: [
-				"Les fonctions de chaque offre sont décrites sur https://matt-buchs.me/gamemaster-os. Deux licences payantes sont proposées :",
+				"Les fonctions de chaque offre sont décrites sur https://matt-buchs.me/gamemaster-os. Deux licences payantes sont proposées, chacune par abonnement annuel ou par achat définitif :",
 				[
 					"PRO : installation sur 1 ordinateur ;",
 					"Entreprise (aussi nommée « Business » ou « Enterprise ») : installation sur 3 ordinateurs.",
 				],
-				"La version gratuite permet de vérifier, avant l'achat, que le Logiciel convient au Client et fonctionne sur son matériel. Configuration requise : ordinateur sous Windows 10 ou 11, 64 bits, et connexion Internet pour l'activation.",
+				"La version gratuite permet de vérifier, avant l'achat, que le Logiciel convient au Client et fonctionne sur son matériel. Configuration requise : ordinateur sous Windows 10 ou 11, 64 bits. L'activation se fait par Internet, ou avec un fichier de licence téléchargé depuis un autre appareil.",
 			],
 		},
 		{
 			title: "4. Prix",
 			body: [
 				"Les prix sont indiqués en euros sur la page de paiement et correspondent au montant total à payer. Le Vendeur bénéficie de la franchise en base de TVA : TVA non applicable.",
-				"Il s'agit d'un paiement unique, sans abonnement. Le prix applicable est celui affiché au moment de la commande. Un code promotionnel ne s'applique que s'il est saisi avant le paiement.",
+				"L'achat définitif donne lieu à un paiement unique. L'abonnement est payable d'avance, pour un an. Le prix applicable est celui affiché au moment de la commande. Un code promotionnel ne s'applique que s'il est saisi avant le paiement ; pour un abonnement, il ne réduit que la première année.",
 			],
 		},
 		{
 			title: "5. Commande et paiement",
 			body: [
 				"Le Client choisit une offre, indique ses coordonnées, accepte ces conditions, puis paie par carte bancaire sur la page sécurisée de Stripe. Le contrat est conclu lorsque le paiement est confirmé. Le Vendeur n'a pas accès au numéro complet de la carte.",
-				"Le prix est payable en totalité à la commande, sans escompte. Si une somme reste due après son échéance, par exemple après un accord de paiement sur facture, le Client professionnel doit, de plein droit et sans rappel, des pénalités de retard au taux de trois fois le taux d'intérêt légal, ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement.",
+				"Le prix est payable en totalité à la commande, sans escompte. En s'abonnant, le Client autorise le prélèvement du prix sur sa carte à chaque renouvellement. Si une somme reste due après son échéance, par exemple après un accord de paiement sur facture, le Client professionnel doit, de plein droit et sans rappel, des pénalités de retard au taux de trois fois le taux d'intérêt légal, ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement.",
 			],
 		},
 		{
@@ -64,7 +64,19 @@ export const salesTerms = {
 			],
 		},
 		{
-			title: "7. Absence de rétractation et remboursement",
+			title: "7. Abonnement annuel",
+			body: [
+				"Durée : l'abonnement commence le jour du paiement et dure un an. Il est ensuite renouvelé automatiquement pour des périodes d'un an, sauf résiliation.",
+				"Rappel : le Vendeur informe le Client par email, entre trois mois et un mois avant l'échéance, de la date limite de résiliation, de la date du renouvellement et de son prix. Si le Client agit en dehors de son activité professionnelle, par exemple une association, et n'a pas reçu ce rappel, il peut mettre fin à l'abonnement gratuitement et à tout moment à compter du renouvellement ; les sommes payées pour la période restante lui sont remboursées.",
+				"Résiliation : le Client peut résilier à tout moment sur https://matt-buchs.me/gamemaster-os/abonnement, ou par email. La résiliation prend effet à la fin de l'année payée. Jusque-là, les fonctions payantes restent disponibles, sans remboursement de la période restante.",
+				"Prix : le prix reste le même à chaque renouvellement. Toute hausse est annoncée par email au moins 45 jours avant l'échéance et ne s'applique qu'à la période suivante. Le Client qui la refuse peut résilier avant cette date.",
+				"Paiement refusé : le Client en est informé par email et le prélèvement peut être représenté. Les fonctions payantes restent disponibles pendant 30 jours après l'échéance. Sans paiement dans ce délai, l'abonnement peut être arrêté.",
+				"Prolongation dans le Logiciel : après chaque renouvellement, l'ordinateur doit se connecter à Internet au moins une fois, ou recevoir un nouveau fichier de licence, dans les 30 jours suivant l'échéance.",
+				"Fin : le Logiciel repasse en version gratuite, sans interrompre une partie en cours. Les données du Client restent sur son ordinateur.",
+			],
+		},
+		{
+			title: "8. Absence de rétractation et remboursement",
 			body: [
 				"La vente étant conclue entre professionnels, le droit de rétractation prévu par le Code de la consommation ne s'applique pas. Une licence livrée n'est ni reprise ni échangée, sauf dans les cas prévus par ces conditions ou par la loi.",
 				"Si un défaut empêche d'utiliser une fonction essentielle du Logiciel sur un matériel conforme, le Client le signale avec les informations utiles pour le reproduire. Le Vendeur le corrige ou propose une solution dans un délai raisonnable. À défaut, le Client peut demander la fin du contrat et le remboursement de la licence.",
@@ -72,14 +84,14 @@ export const salesTerms = {
 			],
 		},
 		{
-			title: "8. Mises à jour et support",
+			title: "9. Mises à jour et support",
 			body: [
-				"Les mises à jour du Logiciel publiées par le Vendeur sont incluses dans le prix. Le Vendeur ne s'engage ni sur leur fréquence, ni sur l'ajout de fonctions précises. Un nouveau produit commercialisé séparément n'est pas inclus.",
+				"Les mises à jour du Logiciel publiées par le Vendeur sont incluses dans le prix, pendant toute la durée de l'abonnement s'il s'agit d'un abonnement. Le Vendeur ne s'engage ni sur leur fréquence, ni sur l'ajout de fonctions précises. Un nouveau produit commercialisé séparément n'est pas inclus.",
 				"Le support est assuré par email, en français, les jours ouvrés, dans les meilleurs délais. Les demandes des titulaires d'une licence Entreprise sont traitées en priorité. Le support ne comprend ni l'intervention sur place, ni la formation, ni la configuration du matériel ou du réseau du Client.",
 			],
 		},
 		{
-			title: "9. Obligations du Client",
+			title: "10. Obligations du Client",
 			body: [
 				[
 					"garder sa clé de licence confidentielle et signaler toute utilisation anormale ;",
@@ -90,36 +102,36 @@ export const salesTerms = {
 			],
 		},
 		{
-			title: "10. Responsabilité",
+			title: "11. Responsabilité",
 			body: [
 				"Le Vendeur est tenu à une obligation de moyens. Il ne répond pas des dommages causés par une utilisation contraire à la documentation ou au contrat de licence, par le matériel, le réseau ou les contenus du Client, ou par un service tiers.",
-				"Dans les limites permises par la loi, le Vendeur ne répond pas des pertes de chiffre d'affaires, de clientèle, de données ou d'image, et sa responsabilité totale au titre d'une licence est limitée au prix payé par le Client pour cette licence.",
+				"Dans les limites permises par la loi, le Vendeur ne répond pas des pertes de chiffre d'affaires, de clientèle, de données ou d'image, et sa responsabilité totale au titre d'une licence est limitée au prix payé par le Client pour cette licence, ou au prix de l'année en cours pour un abonnement.",
 				"Ces limites ne s'appliquent ni aux dommages corporels, ni en cas de faute lourde ou intentionnelle, ni dans les autres cas où la loi les interdit.",
 			],
 		},
 		{
-			title: "11. Force majeure",
+			title: "12. Force majeure",
 			body: [
 				"Aucune partie n'est responsable d'un retard ou d'une inexécution dus à un cas de force majeure au sens de l'article 1218 du Code civil. La partie concernée prévient l'autre dès que possible.",
 			],
 		},
 		{
-			title: "12. Données personnelles",
+			title: "13. Données personnelles",
 			body: [
 				"Les données de commande et d'activation sont traitées pour exécuter la vente, gérer la licence, assurer le support et respecter les obligations comptables. Le détail et les droits des personnes figurent dans la politique de confidentialité : https://matt-buchs.me/privacyPolicy.",
 			],
 		},
 		{
-			title: "13. Réclamations, droit applicable et litiges",
+			title: "14. Réclamations, droit applicable et litiges",
 			body: [
 				"Toute réclamation est adressée à mattbuchs25@gmail.com. Les parties recherchent d'abord une solution amiable pendant 30 jours, sauf urgence.",
 				"Ces conditions sont soumises au droit français. À défaut d'accord amiable, les litiges entre commerçants relèvent des tribunaux compétents de Besançon. Dans les autres cas, le tribunal compétent est désigné par la loi.",
 			],
 		},
 		{
-			title: "14. Dispositions diverses",
+			title: "15. Dispositions diverses",
 			body: [
-				"La version applicable est celle acceptée lors de l'achat. Une modification ultérieure ne concerne que les nouvelles commandes. Si une clause est annulée, les autres restent valables. Seule la version française fait foi.",
+				"La version applicable est celle acceptée lors de l'achat. Une modification ultérieure ne concerne que les nouvelles commandes et, si elle est annoncée par email au moins 45 jours avant l'échéance, les renouvellements d'abonnement. Si une clause est annulée, les autres restent valables. Seule la version française fait foi.",
 			],
 		},
 	],
@@ -133,7 +145,7 @@ export const licenseFr = {
 		{
 			title: "1. Parties et acceptation",
 			body: [
-				"Ce contrat lie Matt Buchs, entrepreneur individuel (EI), 25300 Arçon, France, SIRET 939 480 224 00012 (l'« Éditeur »), et toute personne ou organisation qui installe ou utilise GameMaster OS (l'« Utilisateur »).",
+				"Ce contrat lie Matt Buchs, entrepreneur individuel (EI), 4 rue de Soutet, 25300 Arçon, France, SIRET 939 480 224 00012 (l'« Éditeur »), et toute personne ou organisation qui installe ou utilise GameMaster OS (l'« Utilisateur »).",
 				"Installer, activer ou utiliser le logiciel GameMaster OS (le « Logiciel ») vaut acceptation de ce contrat. En cas de désaccord, il ne faut pas l'installer ni l'utiliser. L'achat d'une licence est également soumis aux conditions générales de vente : https://matt-buchs.me/gamemaster-os/cgv.",
 			],
 		},
@@ -146,13 +158,14 @@ export const licenseFr = {
 					"Licence PRO : fonctions payantes sur 1 ordinateur.",
 					"Licence Entreprise : fonctions payantes sur 3 ordinateurs.",
 				],
-				"Les licences payantes sont accordées pour toute la durée légale de protection du Logiciel, sans abonnement. Les écrans des joueurs et les téléphones utilisés pour le pilotage ne comptent pas comme des ordinateurs.",
+				"Une licence achetée définitivement est accordée pour toute la durée légale de protection du Logiciel. Une licence par abonnement est accordée pour la période payée, renouvelable selon les conditions générales de vente. Les écrans des joueurs et les téléphones utilisés pour le pilotage ne comptent pas comme des ordinateurs.",
 			],
 		},
 		{
 			title: "3. Activation et changement d'ordinateur",
 			body: [
-				"L'activation d'une licence payante demande une connexion Internet, l'email de l'achat et la clé de licence. Elle associe la licence à l'ordinateur. Le Logiciel fonctionne ensuite hors connexion.",
+				"L'activation d'une licence payante demande l'email de l'achat, la clé de licence et une connexion Internet, ou un fichier de licence téléchargé depuis un autre appareil. Elle associe la licence à l'ordinateur. Le Logiciel fonctionne ensuite hors connexion.",
+				"Pour un abonnement, la date de fin est enregistrée sur l'ordinateur. Après chaque renouvellement, une connexion à Internet ou un nouveau fichier de licence est nécessaire dans les 30 jours suivant l'échéance. Sans cela, ou après une résiliation, le Logiciel repasse en version gratuite. Il est interdit de modifier la date de l'ordinateur pour prolonger une licence.",
 				"L'Utilisateur peut transférer sa licence vers un autre ordinateur depuis la page Contact du Logiciel. Le changement de nom ou de composants de l'ordinateur peut demander une nouvelle activation. Si l'ancien ordinateur n'est plus accessible, l'Éditeur peut libérer l'installation sur demande. Il peut refuser des transferts répétés qui servent à dépasser le nombre d'ordinateurs autorisés.",
 				"La licence ne peut pas être revendue, louée ou prêtée séparément. Elle peut suivre l'établissement en cas de cession de celui-ci, après information écrite de l'Éditeur et si le cédant cesse d'utiliser le Logiciel.",
 			],
@@ -208,7 +221,7 @@ export const licenseFr = {
 			title: "9. Garantie et responsabilité",
 			body: [
 				"L'Éditeur apporte un soin raisonnable au Logiciel, mais ne garantit pas un fonctionnement sans interruption ni erreur, ni la compatibilité avec tous les matériels. La version gratuite est fournie en l'état. Pour les licences payantes, les recours en cas de défaut sont prévus par les conditions générales de vente.",
-				"Dans les limites permises par la loi, l'Éditeur ne répond pas des pertes d'exploitation, de clientèle ou de données, et sa responsabilité totale est limitée au prix payé pour la licence concernée.",
+				"Dans les limites permises par la loi, l'Éditeur ne répond pas des pertes d'exploitation, de clientèle ou de données, et sa responsabilité totale est limitée au prix payé pour la licence concernée, ou au prix de l'année en cours pour un abonnement.",
 				"Ces limites ne s'appliquent ni aux dommages corporels, ni en cas de faute lourde ou intentionnelle, ni dans les autres cas où la loi les interdit.",
 			],
 		},
@@ -240,12 +253,12 @@ export const licenseFr = {
 export const licenseEn = {
 	title: "License agreement",
 	subtitle: "GameMaster OS software",
-	updated: "Effective December 27, 2026. Translation for information: the French version prevails.",
+	updated: "Effective December 31, 2026. Translation for information: the French version prevails.",
 	sections: [
 		{
 			title: "1. Parties and acceptance",
 			body: [
-				"This agreement is between Matt Buchs, sole trader (entrepreneur individuel, EI), 25300 Arçon, France, SIRET 939 480 224 00012 (the “Publisher”), and any person or organization that installs or uses GameMaster OS (the “User”).",
+				"This agreement is between Matt Buchs, sole trader (entrepreneur individuel, EI), 4 rue de Soutet, 25300 Arçon, France, SIRET 939 480 224 00012 (the “Publisher”), and any person or organization that installs or uses GameMaster OS (the “User”).",
 				"Installing, activating or using the GameMaster OS software (the “Software”) means accepting this agreement. If you do not agree, do not install or use it. License purchases are also subject to the terms of sale (in French): https://matt-buchs.me/gamemaster-os/cgv.",
 			],
 		},
@@ -258,13 +271,14 @@ export const licenseEn = {
 					"PRO license: paid features on 1 computer.",
 					"Enterprise license: paid features on 3 computers.",
 				],
-				"Paid licenses are granted for the full legal term of protection of the Software, with no subscription. Player screens and phones used as remotes do not count as computers.",
+				"A license bought outright is granted for the full legal term of protection of the Software. A subscription license is granted for the period paid, renewable under the terms of sale. Player screens and phones used as remotes do not count as computers.",
 			],
 		},
 		{
 			title: "3. Activation and changing computers",
 			body: [
-				"Activating a paid license requires an Internet connection, the purchase email and the license key. It links the license to the computer. The Software then works offline.",
+				"Activating a paid license requires the purchase email, the license key and an Internet connection, or a license file downloaded from another device. It links the license to the computer. The Software then works offline.",
+				"For a subscription, the end date is stored on the computer. After each renewal, an Internet connection or a new license file is needed within 30 days of the due date. Otherwise, or after cancellation, the Software returns to the free version. Changing the computer's date to extend a license is prohibited.",
 				"The User can transfer the license to another computer from the Contact page of the Software. Renaming the computer or changing its components may require a new activation. If the old computer is no longer accessible, the Publisher can release the installation on request. The Publisher may refuse repeated transfers used to exceed the number of allowed computers.",
 				"The license may not be resold, rented or lent separately. It may follow the business if the business is sold, after written notice to the Publisher and provided the seller stops using the Software.",
 			],
@@ -320,7 +334,7 @@ export const licenseEn = {
 			title: "9. Warranty and liability",
 			body: [
 				"The Publisher takes reasonable care with the Software but does not guarantee that it will run without interruption or error, or on all hardware. The free version is provided as is. For paid licenses, remedies for defects are set out in the terms of sale.",
-				"To the extent permitted by law, the Publisher is not liable for loss of business, customers or data, and total liability is limited to the price paid for the license concerned.",
+				"To the extent permitted by law, the Publisher is not liable for loss of business, customers or data, and total liability is limited to the price paid for the license concerned, or the price of the current year for a subscription.",
 				"These limits do not apply to bodily injury, gross negligence or wilful misconduct, or wherever the law prohibits them.",
 			],
 		},

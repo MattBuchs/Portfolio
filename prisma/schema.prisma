@@ -33,9 +33,17 @@ model License {
   viewCount       Int       @default(0) // Nombre de fois que la clé a été consultée
   viewableUntil   DateTime? // Date limite pour consulter la clé via l'URL
   isActive        Boolean   @default(true)
+  paidUntil             DateTime? // Abonnement payé jusqu'au (null = achat définitif)
+  cancelAtPeriodEnd     Boolean   @default(false) // Abonnement résilié, non renouvelé
+  renewalNoticeFor      DateTime? // Échéance déjà annoncée par email au client
+  stripeCustomerId      String?
+  stripeSubscriptionId  String?   @unique
+  stripePaymentIntentId String?   // Achat définitif : retrouver la licence lors d'un remboursement
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
+  @@index([stripeCustomerId])
+  @@index([stripePaymentIntentId])
   @@index([email])
   @@index([sessionId])
   @@index([licenseKey])
@@ -67,11 +75,41 @@ model PlanPricing {
   id              String   @id @default(cuid())
   plan            Plan     @unique
   basePrice       Float    // Prix de base
-  currentPrice    Float    // Prix actuel
+  currentPrice    Float    // Prix actuel (achat définitif)
+  yearlyPrice     Float?   // Prix de l'abonnement annuel
   isOnSale        Boolean  @default(false)
   saleEndDate     DateTime? // Date de fin de la promotion
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+}
+
+// Dernier numéro de facture attribué, par année (numérotation sans trou)
+model InvoiceCounter {
+  year Int @id
+  last Int @default(0)
+}
+
+// Factures : conservées même si la licence est supprimée (pas de relation)
+model Invoice {
+  id             String    @id @default(cuid())
+  number         String    @unique // ex: GMOS-2027-0001
+  stripeRef      String    @unique // Session (achat) ou facture Stripe (renouvellement)
+  licenseId      String
+  isRenewal      Boolean   @default(false)
+  plan           Plan
+  customerName   String?
+  company        String?
+  address        String?
+  email          String
+  originalAmount Float     // Avant réduction
+  amount         Float     // Montant payé
+  promoCode      String?
+  periodStart    DateTime? // Période d'abonnement facturée
+  periodEnd      DateTime?
+  issuedAt       DateTime  @default(now())
+  emailSentAt    DateTime? // null = email à envoyer
+
+  @@index([licenseId])
 }
 
 model AppVersion {

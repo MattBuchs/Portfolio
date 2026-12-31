@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { priceOf } from "@/lib/gamemasterPlans";
 import { faq } from "./content";
 
 const DESCRIPTION =
@@ -15,10 +16,19 @@ const SCREENSHOTS = [
 
 export default function GameMasterOSStructuredData({ pricing, latestVersion }) {
 	const structuredData = useMemo(() => {
-		const proPrice =
-			pricing?.find((p) => p.plan === "PRO")?.currentPrice ?? 119;
-		const enterprisePrice =
-			pricing?.find((p) => p.plan === "BUSINESS")?.currentPrice ?? 199;
+		const paidOffers = [
+			["PRO", "Licence PRO", "Salles illimitées, plusieurs salles en même temps, pilotage depuis un téléphone, tous les thèmes"],
+			["BUSINESS", "Licence Entreprise", "Toutes les fonctions PRO, installation sur 3 postes, support prioritaire"],
+		].flatMap(([plan, name, description]) =>
+			["yearly", "once"].map((billing) => ({
+				"@type": "Offer",
+				name: `${name} (${billing === "yearly" ? "abonnement annuel" : "achat définitif"})`,
+				price: priceOf(pricing, plan, billing).price.toString(),
+				priceCurrency: "EUR",
+				description,
+				availability: "https://schema.org/InStock",
+			})),
+		);
 
 		// SoftwareApplication Schema
 		const softwareSchema = {
@@ -60,24 +70,7 @@ export default function GameMasterOSStructuredData({ pricing, latestVersion }) {
 						"1 salle, écran joueurs, indices, classement et journal de partie",
 					availability: "https://schema.org/InStock",
 				},
-				{
-					"@type": "Offer",
-					name: "Licence PRO",
-					price: proPrice.toString(),
-					priceCurrency: "EUR",
-					description:
-						"Salles illimitées, plusieurs salles en même temps, pilotage depuis un téléphone, tous les thèmes, licence perpétuelle",
-					availability: "https://schema.org/InStock",
-				},
-				{
-					"@type": "Offer",
-					name: "Licence Entreprise",
-					price: enterprisePrice.toString(),
-					priceCurrency: "EUR",
-					description:
-						"Toutes les fonctionnalités PRO, Installation sur 3 postes, Support prioritaire",
-					availability: "https://schema.org/InStock",
-				},
+				...paidOffers,
 			],
 		};
 
@@ -96,7 +89,7 @@ export default function GameMasterOSStructuredData({ pricing, latestVersion }) {
 				"@type": "Offer",
 				url: "https://matt-buchs.me/gamemaster-os",
 				priceCurrency: "EUR",
-				price: proPrice.toString(),
+				price: priceOf(pricing, "PRO", "once").price.toString(),
 				availability: "https://schema.org/InStock",
 				seller: {
 					"@type": "Person",

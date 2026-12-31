@@ -1,4 +1,5 @@
 import { auth } from "@/lib/auth";
+import { DEFAULT_PRICING } from "@/lib/gamemasterPlans";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
@@ -12,22 +13,7 @@ export async function GET() {
 		// Si aucun prix n'existe, initialiser avec les prix par défaut
 		if (pricing.length === 0) {
 			// Créer les prix par défaut un par un pour éviter les conflits
-			const plans = [
-				{
-					plan: "PRO",
-					basePrice: 119,
-					currentPrice: 119,
-					isOnSale: false,
-				},
-				{
-					plan: "BUSINESS",
-					basePrice: 199,
-					currentPrice: 199,
-					isOnSale: false,
-				},
-			];
-
-			for (const planData of plans) {
+			for (const planData of DEFAULT_PRICING) {
 				try {
 					await prisma.planPricing.upsert({
 						where: { plan: planData.plan },
@@ -67,12 +53,20 @@ export async function PATCH(request) {
 			);
 		}
 
-		const { plan, currentPrice, isOnSale, saleEndDate } =
+		const { plan, currentPrice, yearlyPrice, isOnSale, saleEndDate } =
 			await request.json();
 
 		if (!plan || currentPrice === undefined) {
 			return NextResponse.json(
 				{ error: "Données manquantes" },
+				{ status: 400 },
+			);
+		}
+
+		const prices = [currentPrice, yearlyPrice].filter((p) => p !== undefined);
+		if (prices.some((p) => !(Number(p) >= 1))) {
+			return NextResponse.json(
+				{ error: "Prix invalide (1 € minimum)" },
 				{ status: 400 },
 			);
 		}
@@ -92,7 +86,10 @@ export async function PATCH(request) {
 		const updatedPricing = await prisma.planPricing.update({
 			where: { plan },
 			data: {
-				currentPrice: parseFloat(currentPrice),
+				currentPrice: Number(currentPrice),
+				...(yearlyPrice !== undefined
+					? { yearlyPrice: Number(yearlyPrice) }
+					: {}),
 				isOnSale:
 					isOnSale !== undefined
 						? isOnSale

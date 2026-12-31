@@ -99,7 +99,7 @@ export default function LegalNotice() {
 									<strong className="text-white">
 										Adresse :
 									</strong>{" "}
-									25300 Arçon, France
+									4 rue de Soutet, 25300 Arçon, France
 								</p>
 								<p>
 									<strong className="text-white">

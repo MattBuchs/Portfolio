@@ -142,7 +142,7 @@ export const playerStates = [
 export const faq = [
 	{
 		q: "Faut-il une connexion Internet pour jouer ?",
-		a: "Non. GameMaster OS fonctionne entièrement hors ligne pendant les parties. Internet ne sert qu'à activer une licence PRO et à recevoir les mises à jour.",
+		a: "Non. GameMaster OS fonctionne entièrement hors ligne pendant les parties. Internet sert à activer une licence payante, à prolonger un abonnement une fois par an et à recevoir les mises à jour. Un PC jamais connecté peut utiliser un fichier de licence apporté sur une clé USB.",
 	},
 	{
 		q: "La version gratuite est-elle limitée dans le temps ?",
@@ -157,8 +157,12 @@ export const faq = [
 		a: "Avec la version PRO, vous scannez un QR code affiché par le PC : le téléphone s'associe tout seul et pilote le timer depuis son navigateur, sans application à installer. Le téléphone doit être sur le même Wi-Fi que le PC.",
 	},
 	{
-		q: "La licence est-elle un abonnement ?",
-		a: "Non. Les licences PRO et Entreprise sont perpétuelles : vous payez une seule fois, les mises à jour sont incluses.",
+		q: "Abonnement ou achat définitif : que choisir ?",
+		a: "Les fonctions et les mises à jour sont les mêmes. L'abonnement annuel coûte moins cher au départ et se renouvelle chaque année. L'achat définitif se paie une seule fois et devient plus avantageux à partir de la troisième ou de la quatrième année, selon l'offre.",
+	},
+	{
+		q: "Que se passe-t-il si j'arrête l'abonnement ?",
+		a: "Vous le résiliez en ligne quand vous voulez et gardez les fonctions payantes jusqu'à la fin de l'année payée. L'application repasse ensuite en version gratuite, jamais pendant une partie, et vos salles restent sur votre PC.",
 	},
 	{
 		q: "Mes salles sont-elles conservées lors des mises à jour ?",
@@ -178,7 +182,7 @@ export const proFeatures = [
 	"Tous les thèmes et éditeur de thème",
 	"Votre logo sur l'écran joueurs",
 	"Sons d'ambiance et import de mp3",
-	"Licence perpétuelle, mises à jour incluses",
+	"Mises à jour incluses",
 ];
 
 export const businessFeatures = [
